@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title
+            th:text="${equipo.id != null ? 'Editar equipo | Sonoco' : 'Registrar equipo | Sonoco'}">
+        Registrar equipo | Sonoco
+    </title>
+
+    <link rel="stylesheet"
+          href="/css/style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- =====================================================
+         BARRA LATERAL
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo-container">
+
+            <img
+                    src="/images/logo-sonoco.png"
+                    alt="Sonoco"
+                    class="logo">
+
+        </div>
+
+
+        <!-- MENÚ -->
+
+        <nav class="menu">
+
+
+            <a href="/">
+
+                &#127968; Dashboard
+
+            </a>
+
+
+            <a
+                    href="/admin/equipos"
+                    class="activo">
+
+                &#128187; Equipos
+
+            </a>
+
+
+            <a href="/admin/movimientos">
+
+                &#8596; Movimientos
+
+            </a>
+
+
+            <a href="/admin/usuarios">
+
+                &#128101; Usuarios
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- CERRAR SESIÓN -->
+
+        <div class="logout">
+
+            <form
+                    action="/logout"
+                    method="post">
+
+                <button type="submit">
+
+                    &#128682; Cerrar sesi&oacute;n
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="contenido">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+
+            <div class="titulo-header">
+
+                CONTROL DE EQUIPOS
+                <span>| SONOCO</span>
+
+            </div>
+
+
+            <div class="usuario-header">
+
+                <strong>
+                    Administrador
+                </strong>
+
+                <span>
+                    ADMIN
+                </span>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENIDO
+             ================================================= -->
+
+        <section class="area">
+
+
+            <!-- TÍTULO -->
+
+            <div class="titulo-pagina">
+
+                <h1
+                        th:text="${equipo.id != null
+                                  ? 'Editar equipo'
+                                  : 'Registrar equipo'}">
+
+                    Registrar equipo
+
+                </h1>
+
+
+                <p>
+
+                    Registre o actualice la informaci&oacute;n
+                    de los equipos de Sonoco.
+
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 FORMULARIO
+                 ================================================= -->
+
+            <div class="tarjeta">
+
+
+                <div class="barra-superior">
+
+                    <h2
+                            th:text="${equipo.id != null
+                                      ? 'Informaci&oacute;n del equipo'
+                                      : 'Nuevo equipo'}">
+
+                        Nuevo equipo
+
+                    </h2>
+
+                </div>
+
+
+                <form
+                        action="/admin/equipos/guardar"
+                        method="post">
+
+
+                    <!-- =================================================
+                         ID
+                         ================================================= -->
+
+                    <input
+                            type="hidden"
+                            name="id"
+                            th:value="${equipo.id}">
+
+
+                    <!-- =================================================
+                         SERIAL
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label for="serial">
+
+                            Serial Number
+
+                        </label>
+
+
+                        <input
+                                type="text"
+                                id="serial"
+                                name="serial"
+                                placeholder="5CG24012L1"
+                                th:value="${equipo.serial}">
+
+                    </div>
+
+
+                    <!-- =================================================
+                         CÓDIGO INTERNO
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Código interno
+                        </label>
+
+                        <input
+                                type="text"
+                                th:value="${equipo.codigoInterno != null
+                                           ? equipo.codigoInterno
+                                           : 'Se generará automáticamente'}"
+                                readonly
+                                style="background:#f2f4f7;">
+
+                        <small style="color:#667085;">
+                            El sistema genera este código automáticamente.
+                            Si el equipo tiene serial, se conserva como dato adicional.
+                        </small>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         AF
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label for="af">
+
+                            AF
+
+                        </label>
+
+
+                        <input
+                                type="text"
+                                id="af"
+                                name="af"
+                                placeholder="L001"
+                                th:value="${equipo.af}"
+                                required>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         DEPARTAMENTO
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label for="departamento">
+
+                            Departamento
+
+                        </label>
+
+
+                        <input
+                                type="text"
+                                id="departamento"
+                                name="departamento"
+                                placeholder="COMERCIAL"
+                                th:value="${equipo.departamento}">
+
+                    </div>
+
+
+                    <!-- =================================================
+                         USUARIO
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label for="usuario">
+
+                            Usuario
+
+                        </label>
+
+
+                        <input
+                                type="text"
+                                id="usuario"
+                                name="usuario"
+                                placeholder="Nombre del usuario"
+                                th:value="${equipo.usuario}">
+
+                    </div>
+
+
+                    <!-- =================================================
+                         AUTORIZACIÓN
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label for="autorizacion">
+
+                            Autorizaci&oacute;n
+
+                        </label>
+
+
+                        <select
+                                id="autorizacion"
+                                name="autorizacion">
+
+
+                            <option
+                                    value="PENDIENTE"
+                                    th:selected="${equipo.autorizacion == 'PENDIENTE'}">
+
+                                PENDIENTE
+
+                            </option>
+
+
+                            <option
+                                    value="APROBADO"
+                                    th:selected="${equipo.autorizacion == 'APROBADO'}">
+
+                                APROBADO
+
+                            </option>
+
+
+                            <option
+                                    value="RECHAZADO"
+                                    th:selected="${equipo.autorizacion == 'RECHAZADO'}">
+
+                                RECHAZADO
+
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         ESTADO
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label for="estado">
+
+                            Estado
+
+                        </label>
+
+
+                        <select
+                                id="estado"
+                                name="estado">
+
+
+                            <option
+                                    value="DENTRO"
+                                    th:selected="${equipo.estado == 'DENTRO'}">
+
+                                DENTRO
+
+                            </option>
+
+
+                            <option
+                                    value="FUERA"
+                                    th:selected="${equipo.estado == 'FUERA'}">
+
+                                FUERA
+
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         BOTONES
+                         ================================================= -->
+
+                    <div class="form-buttons">
+
+
+                        <button
+                                type="submit"
+                                class="btn-registrar"
+
+                                th:text="${equipo.id != null
+                                          ? 'Actualizar equipo'
+                                          : 'Guardar equipo'}">
+
+                            Guardar equipo
+
+                        </button>
+
+
+                        <a
+                                href="/admin/equipos"
+                                class="volver">
+
+                            Cancelar
+
+                        </a>
+
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

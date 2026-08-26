@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Equipos temporales | Sonoco</title>
+
+    <!-- CSS CORPORATIVO -->
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- =====================================================
+         BARRA LATERAL - PORTERÍA
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo-container">
+
+            <img
+                    src="/images/logo-sonoco.png"
+                    alt="Sonoco"
+                    class="logo">
+
+        </div>
+
+
+        <!-- MENÚ PORTERÍA -->
+
+        <nav class="menu">
+
+
+            <!-- PANEL PRINCIPAL DE PORTERÍA -->
+
+            <a href="/">
+
+                &#128187; Escanear equipo
+
+            </a>
+
+
+            <!-- EQUIPOS TEMPORALES -->
+
+            <a
+                    href="/porteria/equipos-temporales"
+                    class="activo">
+
+                &#128196; Equipos temporales
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- CERRAR SESIÓN -->
+
+        <div class="logout">
+
+            <form
+                    action="/logout"
+                    method="post">
+
+                <button type="submit">
+
+                    &#128682; Cerrar sesi&oacute;n
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="contenido">
+
+
+        <!-- =================================================
+             HEADER
+             ================================================= -->
+
+        <header class="header">
+
+
+            <div class="titulo-header">
+
+                CONTROL DE EQUIPOS
+                <span>| SONOCO</span>
+
+            </div>
+
+
+            <div class="usuario-header">
+
+                <strong>
+                    Portería
+                </strong>
+
+                <span>
+                    PORTERÍA
+                </span>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             ÁREA PRINCIPAL
+             ================================================= -->
+
+        <section class="area">
+
+
+            <!-- =================================================
+                 TÍTULO
+                 ================================================= -->
+
+            <div class="titulo-pagina">
+
+                <h1>
+                    Equipos temporales
+                </h1>
+
+                <p>
+                    Equipos personales, contratistas, visitantes
+                    y proveedores actualmente dentro de la empresa.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 REGISTRO DE EQUIPOS EXTERNOS
+                 ================================================= -->
+
+            <div
+                    class="tarjeta"
+                    style="margin-bottom: 25px;">
+
+
+                <div class="barra-superior">
+
+
+                    <div>
+
+                        <h2>
+                            Registro de equipos externos
+                        </h2>
+
+                        <p
+                                style="
+                                    margin: 7px 0 0;
+                                    color: #667085;
+                                    font-size: 15px;
+                                ">
+
+                            Registre el ingreso de equipos que
+                            no pertenecen al inventario de Sonoco.
+
+                        </p>
+
+                    </div>
+
+
+                    <a
+                            href="/porteria/equipos-temporales/nuevo"
+                            class="btn-registrar">
+
+                        + Registrar ingreso
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 EQUIPOS ACTUALMENTE DENTRO
+                 ================================================= -->
+
+            <div class="tarjeta">
+
+
+                <div class="barra-superior">
+
+
+                    <div>
+
+                        <h2>
+                            Equipos actualmente dentro
+                        </h2>
+
+                        <p
+                                style="
+                                    margin: 7px 0 0;
+                                    color: #667085;
+                                    font-size: 15px;
+                                ">
+
+                            Estos equipos aún no han registrado su salida.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- IDENTIFICACIÓN -->
+
+                    <span
+                            style="
+                                display: inline-block;
+                                padding: 7px 12px;
+                                border-radius: 20px;
+                                background: #fff3e0;
+                                color: #b54708;
+                                font-size: 13px;
+                                font-weight: bold;
+                            ">
+
+                        &#128100; PERSONAL EXTERNO
+
+                    </span>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     TABLA
+                     ================================================= -->
+
+                <div class="tabla-contenedor">
+
+
+                    <table>
+
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Persona
+                            </th>
+
+                            <th>
+                                Documento
+                            </th>
+
+                            <th>
+                                Empresa
+                            </th>
+
+                            <th>
+                                Equipo
+                            </th>
+
+                            <th>
+                                Marca
+                            </th>
+
+                            <th>
+                                Modelo
+                            </th>
+
+                            <th>
+                                Código / Serial
+                            </th>
+
+                            <th>
+                                Entrada
+                            </th>
+
+                            <th>
+                                Registrado por
+                            </th>
+
+                            <th>
+                                Acción
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                        <!-- =================================================
+                             LISTA DE EQUIPOS
+                             ================================================= -->
+
+                        <tr
+                                th:each="equipo : ${equipos}">
+
+
+                            <!-- PERSONA -->
+
+                            <td>
+
+                                <strong
+                                        th:text="${equipo.nombrePersona}">
+
+                                    Juan Pérez
+
+                                </strong>
+
+                            </td>
+
+
+                            <!-- DOCUMENTO -->
+
+                            <td
+                                    th:text="${equipo.documento}">
+
+                                123456789
+
+                            </td>
+
+
+                            <!-- EMPRESA -->
+
+                            <td
+                                    th:text="${equipo.empresa != null
+                                             and !#strings.isEmpty(equipo.empresa)
+                                             ? equipo.empresa
+                                             : 'No especificada'}">
+
+                                Empresa externa
+
+                            </td>
+
+
+                            <!-- TIPO -->
+
+                            <td>
+
+                                <span
+                                        style="
+                                            display: inline-block;
+                                            padding: 6px 10px;
+                                            border-radius: 8px;
+                                            background: #f2f4f7;
+                                            color: #344054;
+                                            font-weight: 600;
+                                            font-size: 13px;
+                                        "
+                                        th:text="${equipo.tipoEquipo}">
+
+                                    Laptop
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- MARCA -->
+
+                            <td
+                                    th:text="${equipo.marca != null
+                                             and !#strings.isEmpty(equipo.marca)
+                                             ? equipo.marca
+                                             : '-'}">
+
+                                Dell
+
+                            </td>
+
+
+                            <!-- MODELO -->
+
+                            <td
+                                    th:text="${equipo.modelo != null
+                                             and !#strings.isEmpty(equipo.modelo)
+                                             ? equipo.modelo
+                                             : '-'}">
+
+                                Latitude
+
+                            </td>
+
+
+                            <!-- CÓDIGO / SERIAL -->
+
+                            <td>
+
+                                <strong
+                                        th:text="${equipo.codigoInterno ?: 'Sin código'}">
+                                    EXT-000001
+                                </strong>
+
+                                <small
+                                        style="display:block;color:#667085;margin-top:4px;"
+                                        th:text="${equipo.serial != null
+                                                 and !#strings.isEmpty(equipo.serial)
+                                                 ? equipo.serial
+                                                 : 'Sin serial'}">
+                                    ABC123
+                                </small>
+
+                            </td>
+
+
+                            <!-- ENTRADA -->
+
+                            <td
+                                    th:text="${#temporals.format(
+                                        equipo.fechaEntrada,
+                                        'dd/MM/yyyy HH:mm:ss')}">
+
+                                25/08/2026 13:15:51
+
+                            </td>
+
+
+                            <!-- REGISTRADO POR -->
+
+                            <td
+                                    th:text="${equipo.usuarioPorteria}">
+
+                                porteria
+
+                            </td>
+
+
+                            <!-- =================================================
+                                 REGISTRAR SALIDA
+                                 ================================================= -->
+
+                            <td class="acciones">
+
+
+                                <form
+                                        th:action="@{/porteria/equipos-temporales/salida/{id}(id=${equipo.id})}"
+                                        method="post">
+
+
+                                    <button
+                                            type="submit"
+                                            class="btn-aprobar"
+                                            style="
+                                                padding: 9px 13px;
+                                                border-radius: 7px;
+                                                font-size: 13px;
+                                            ">
+
+                                        Registrar salida
+
+                                    </button>
+
+
+                                </form>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        <!-- =================================================
+                             CUANDO NO HAY EQUIPOS
+                             ================================================= -->
+
+                        <tr
+                                th:if="${#lists.isEmpty(equipos)}">
+
+
+                            <td
+                                    colspan="10"
+                                    style="
+                                        text-align: center;
+                                        padding: 45px 20px;
+                                    ">
+
+
+                                <div
+                                        style="
+                                            font-size: 40px;
+                                            margin-bottom: 12px;
+                                        ">
+
+                                    &#128196;
+
+                                </div>
+
+
+                                <strong
+                                        style="
+                                            display: block;
+                                            color: #344054;
+                                            font-size: 17px;
+                                            margin-bottom: 7px;
+                                        ">
+
+                                    No hay equipos temporales dentro
+
+                                </strong>
+
+
+                                <span
+                                        style="
+                                            color: #667085;
+                                            font-size: 14px;
+                                        ">
+
+                                    Actualmente no existen equipos
+                                    externos registrados dentro de la empresa.
+
+                                </span>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 VOLVER AL PANEL DE PORTERÍA
+                 ================================================= -->
+
+            <a
+                    href="/"
+                    class="volver">
+
+                &#8592; Volver al panel de porter&iacute;a
+
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>
+
+
+

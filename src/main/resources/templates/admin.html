@@ -1,0 +1,332 @@
+﻿<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Control de Equipos Sonoco</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- =====================================================
+         BARRA LATERAL
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo-container">
+
+            <img
+                    src="/images/logo-sonoco.png"
+                    alt="Sonoco"
+                    class="logo">
+
+        </div>
+
+
+        <!-- MEN&Uacute; -->
+
+        <nav class="menu">
+
+
+            <a
+                    href="/"
+                    class="activo">
+
+                &#127968; Dashboard
+
+            </a>
+
+
+            <a href="/admin/equipos">
+
+                &#128187; Equipos
+
+            </a>
+
+
+            <a href="/admin/movimientos">
+
+                &#8596; Movimientos
+
+            </a>
+
+
+            <a href="/admin/usuarios">
+
+                &#128101; Usuarios
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- CERRAR SESI&Oacute;N -->
+
+        <div class="logout">
+
+            <form
+                    action="/logout"
+                    method="post">
+
+                <button type="submit">
+
+                    &#128682; Cerrar sesi&oacute;n
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- =================================================
+             HEADER
+             ================================================= -->
+
+        <header class="header">
+
+
+            <div class="header-title">
+
+                CONTROL DE EQUIPOS
+                <span>| SONOCO</span>
+
+            </div>
+
+
+            <div class="header-user">
+
+                <strong>
+                    Administrador
+                </strong>
+
+                <span>
+                    ADMIN
+                </span>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENIDO
+             ================================================= -->
+
+        <section class="content">
+
+
+            <!-- BIENVENIDA -->
+
+            <div class="welcome">
+
+                <h1>
+                    Bienvenido, Administrador
+                </h1>
+
+                <p>
+                    Resumen general del sistema de control de equipos.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 TARJETAS
+                 ================================================= -->
+
+            <div class="cards">
+
+
+                <!-- EQUIPOS DENTRO -->
+
+                <div class="card dentro">
+
+                    <div class="card-title">
+
+                        Equipos dentro
+
+                    </div>
+
+
+                    <div class="card-number">
+
+                        <span th:text="${equiposDentro}">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-text">
+
+                        Equipos actualmente en Sonoco
+
+                    </div>
+
+                </div>
+
+
+                <!-- EQUIPOS FUERA -->
+
+                <div class="card fuera">
+
+                    <div class="card-title">
+
+                        Equipos fuera
+
+                    </div>
+
+
+                    <div class="card-number">
+
+                        <span th:text="${equiposFuera}">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-text">
+
+                        Equipos fuera de las instalaciones
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL EQUIPOS -->
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        Total equipos
+
+                    </div>
+
+
+                    <div class="card-number">
+
+                        <span th:text="${totalEquipos}">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-text">
+
+                        Equipos registrados
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 ACCESOS R&Aacute;PIDOS
+                 ================================================= -->
+
+            <div class="panel">
+
+
+                <h2>
+
+                    Accesos r&aacute;pidos
+
+                </h2>
+
+
+                <div class="quick-actions">
+
+
+                    <!-- EQUIPOS -->
+
+                    <a
+                            href="/admin/equipos"
+                            class="quick-action">
+
+                        &#128187;
+                        Gesti&oacute;n de equipos
+
+                    </a>
+
+
+                    <!-- MOVIMIENTOS -->
+
+                    <a
+                            href="/admin/movimientos"
+                            class="quick-action">
+
+                        &#8596;
+                        Movimientos
+
+                    </a>
+
+
+                    <!-- USUARIOS -->
+
+                    <a
+                            href="/admin/usuarios"
+                            class="quick-action">
+
+                        &#128101;
+                        Gesti&oacute;n de usuarios
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Usuarios | Sonoco</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- =====================================================
+         BARRA LATERAL
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo-container">
+
+            <img
+                    src="/images/logo-sonoco.png"
+                    alt="Sonoco"
+                    class="logo">
+
+        </div>
+
+
+        <!-- MENÚ -->
+
+        <nav class="menu">
+
+
+            <a href="/">
+
+                &#127968; Dashboard
+
+            </a>
+
+
+            <a href="/admin/equipos">
+
+                &#128187; Equipos
+
+            </a>
+
+
+            <a href="/admin/movimientos">
+
+                &#8596; Movimientos
+
+            </a>
+
+
+            <a
+                    href="/admin/usuarios"
+                    class="activo">
+
+                &#128101; Usuarios
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- CERRAR SESIÓN -->
+
+        <div class="logout">
+
+            <form
+                    action="/logout"
+                    method="post">
+
+                <button type="submit">
+
+                    &#128682; Cerrar sesi&oacute;n
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="contenido">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+
+            <div class="titulo-header">
+
+                CONTROL DE EQUIPOS
+                <span>| SONOCO</span>
+
+            </div>
+
+
+            <div class="usuario-header">
+
+                <strong>
+                    Administrador
+                </strong>
+
+                <span>
+                    ADMIN
+                </span>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENIDO
+             ================================================= -->
+
+        <section class="area">
+
+
+            <!-- TÍTULO -->
+
+            <div class="titulo-pagina">
+
+                <h1>
+                    Gesti&oacute;n de usuarios
+                </h1>
+
+                <p>
+
+                    Administraci&oacute;n de los usuarios y roles
+                    del sistema.
+
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 TARJETA PRINCIPAL
+                 ================================================= -->
+
+            <div class="tarjeta">
+
+
+                <!-- BARRA SUPERIOR -->
+
+                <div class="barra-superior">
+
+
+                    <h2>
+                        Usuarios registrados
+                    </h2>
+
+
+                    <a
+                            class="btn-registrar"
+                            href="/admin/usuarios/nuevo">
+
+                        + Nuevo usuario
+
+                    </a>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     TABLA
+                     ================================================= -->
+
+                <div class="tabla-contenedor">
+
+
+                    <table>
+
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Usuario
+                            </th>
+
+                            <th>
+                                Rol
+                            </th>
+
+                            <th>
+                                Estado
+                            </th>
+
+                            <th>
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                        <!-- =================================================
+                             USUARIOS
+                             ================================================= -->
+
+                        <tr
+                                th:each="usuario : ${usuarios}">
+
+
+                            <!-- ID -->
+
+                            <td
+                                    th:text="${usuario.id}">
+
+                                1
+
+                            </td>
+
+
+                            <!-- USUARIO -->
+
+                            <td
+                                    th:text="${usuario.username}">
+
+                                admin
+
+                            </td>
+
+
+                            <!-- ROL -->
+
+                            <td
+                                    th:text="${usuario.rol}">
+
+                                ADMIN
+
+                            </td>
+
+
+                            <!-- =================================================
+                                 ESTADO
+                                 ================================================= -->
+
+                            <td>
+
+
+                                <span
+                                        th:if="${usuario.activo}"
+                                        class="autorizado">
+
+                                    ACTIVO
+
+                                </span>
+
+
+                                <span
+                                        th:unless="${usuario.activo}"
+                                        class="pendiente">
+
+                                    INACTIVO
+
+                                </span>
+
+
+                            </td>
+
+
+                            <!-- =================================================
+                                 ACCIONES
+                                 ================================================= -->
+
+                            <td class="acciones">
+
+
+                                <form
+                                        th:action="@{/admin/usuarios/eliminar/{id}(id=${usuario.id})}"
+                                        method="post"
+                                        onsubmit="return confirm('¿Est&aacute; seguro de eliminar este usuario?');">
+
+
+                                    <button
+                                            type="submit"
+                                            class="btn-eliminar">
+
+                                        Eliminar
+
+                                    </button>
+
+
+                                </form>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     VOLVER
+                     ================================================= -->
+
+                <a
+                        href="/"
+                        class="volver">
+
+                    &#8592; Volver al Dashboard
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

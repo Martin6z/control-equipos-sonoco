@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Movimientos | Sonoco</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- =====================================================
+         BARRA LATERAL
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="logo-container">
+
+            <img
+                    src="/images/logo-sonoco.png"
+                    alt="Sonoco"
+                    class="logo">
+
+        </div>
+
+
+        <nav class="menu">
+
+
+            <a href="/">
+
+                &#127968; Dashboard
+
+            </a>
+
+
+            <a href="/admin/equipos">
+
+                &#128187; Equipos
+
+            </a>
+
+
+            <a
+                    href="/admin/movimientos"
+                    class="activo">
+
+                &#8596; Movimientos
+
+            </a>
+
+
+            <a href="/admin/usuarios">
+
+                &#128101; Usuarios
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="logout">
+
+            <form
+                    action="/logout"
+                    method="post">
+
+                <button type="submit">
+
+                    &#128682; Cerrar sesi&oacute;n
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENIDO
+         ===================================================== -->
+
+    <main class="contenido">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+
+            <div class="titulo-header">
+
+                CONTROL DE EQUIPOS
+                <span>| SONOCO</span>
+
+            </div>
+
+
+            <div class="usuario-header">
+
+                <strong>
+                    Administrador
+                </strong>
+
+                <span>
+                    ADMIN
+                </span>
+
+            </div>
+
+
+        </header>
+
+
+        <section class="area">
+
+
+            <!-- =================================================
+                 T&Iacute;TULO
+                 ================================================= -->
+
+            <div class="titulo-pagina">
+
+                <h1>
+                    Consulta de movimientos
+                </h1>
+
+                <p>
+                    Busque un equipo o persona para consultar
+                    su historial de entradas y salidas.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 BUSCADOR
+                 ================================================= -->
+
+            <div class="tarjeta">
+
+
+                <div class="barra-superior">
+
+                    <div>
+
+                        <h2>
+                            Buscar equipo o persona
+                        </h2>
+
+                        <p
+                                style="
+                                    margin: 7px 0 0;
+                                    color: #667085;
+                                    font-size: 14px;
+                                ">
+
+                            Nombre, serial, AF, departamento,
+                            documento, empresa, marca o modelo.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                        action="/admin/movimientos/buscar"
+                        method="get">
+
+
+                    <div class="form-group">
+
+                        <label for="valor">
+
+                            Buscar
+
+                        </label>
+
+
+                        <input
+                                type="text"
+                                id="valor"
+                                name="valor"
+                                th:value="${valorBuscado}"
+                                placeholder="Ejemplo: Ronald, 5CG24012L1, L036..."
+                                autocomplete="off"
+                                required>
+
+
+                    </div>
+
+
+                    <button
+                            type="submit"
+                            class="btn-registrar">
+
+                        &#128269; Consultar movimientos
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 RESULTADOS
+                 ================================================= -->
+
+            <div
+                    th:if="${busquedaRealizada}"
+                    style="margin-top: 25px;">
+
+                <!-- RESULTADOS DE LA BÚSQUEDA -->
+                <div
+                        th:if="${!#lists.isEmpty(resultados) and resultadoSeleccionado == null}"
+                        class="tarjeta">
+
+                    <div class="barra-superior">
+                        <div>
+                            <h2>Resultados encontrados</h2>
+                            <p style="margin:7px 0 0;color:#667085;font-size:14px;">
+                                Seleccione exactamente la persona o equipo que desea consultar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px;">
+
+                        <div
+                                th:each="resultado : ${resultados}"
+                                style="border:1px solid #eaecf0;border-radius:12px;padding:18px;">
+
+                            <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
+                                <strong th:text="${resultado.nombre}">Nombre</strong>
+                                <span
+                                        th:text="${resultado.tipo}"
+                                        style="padding:5px 9px;border-radius:8px;background:#f2f4f7;font-size:12px;font-weight:600;">
+                                    SONOCO
+                                </span>
+                            </div>
+
+                            <p style="margin:12px 0 5px;color:#667085;">
+                                <strong th:text="${resultado.empresa}">SONOCO</strong>
+                            </p>
+
+                            <p style="margin:5px 0;color:#667085;" th:text="${resultado.descripcion}">Equipo</p>
+
+                            <p style="margin:5px 0;color:#667085;">
+                                Código interno:
+                                <strong th:text="${resultado.codigoInterno ?: 'Sin código'}">EQ-000001</strong>
+                            </p>
+
+                            <p style="margin:5px 0;color:#667085;">
+                                Serial: <strong th:text="${resultado.serial ?: 'No registrado'}">No registrado</strong>
+                            </p>
+
+                            <div style="margin-top:15px;display:flex;gap:8px;flex-wrap:wrap;">
+                                <a
+                                        class="btn-registrar"
+                                        th:href="@{/admin/movimientos/buscar(valor=${valorBuscado},tipo=${resultado.tipo},id=${resultado.id})}">
+                                    Ver movimientos
+                                </a>
+
+                                <a
+                                        class="volver"
+                                        target="_blank"
+                                        th:href="@{/admin/movimientos/reporte(tipo=${resultado.tipo},id=${resultado.id})}">
+                                    &#128196; Reporte
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- =================================================
+                     EQUIPO ENCONTRADO
+                     ================================================= -->
+
+                <div
+                        th:if="${resultadoSeleccionado != null and equipoEncontrado != null}"
+                        class="tarjeta">
+
+
+                    <div class="barra-superior">
+
+                        <div>
+
+                            <h2>
+                                Equipo encontrado
+                            </h2>
+
+                        </div>
+
+
+                        <span
+                                style="
+                                    background: #e8f1ff;
+                                    color: #155eef;
+                                    padding: 7px 12px;
+                                    border-radius: 8px;
+                                    font-weight: 600;
+                                ">
+
+                            &#128187; SONOCO
+
+                        </span>
+
+                    </div>
+
+
+                    <div
+                            style="
+                                display: grid;
+                                grid-template-columns:
+                                    repeat(auto-fit, minmax(180px, 1fr));
+                                gap: 18px;
+                                margin-top: 20px;
+                            ">
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Usuario
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoEncontrado.usuario}">
+
+                                Ronald Benavides
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Serial
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoEncontrado.serial}">
+
+                                5CG24012L1
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                AF
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoEncontrado.af}">
+
+                                L036
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Departamento
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoEncontrado.departamento}">
+
+                                IT
+
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     EQUIPO EXTERNO
+                     ================================================= -->
+
+                <div
+                        th:if="${resultadoSeleccionado != null and equipoExternoEncontrado != null}"
+                        class="tarjeta">
+
+
+                    <div class="barra-superior">
+
+                        <div>
+
+                            <h2>
+                                Equipo externo
+                            </h2>
+
+                        </div>
+
+
+                        <span
+                                style="
+                                    background: #fff3e0;
+                                    color: #b54708;
+                                    padding: 7px 12px;
+                                    border-radius: 8px;
+                                    font-weight: 600;
+                                ">
+
+                            &#128196; EXTERNO
+
+                        </span>
+
+                    </div>
+
+
+                    <div
+                            style="
+                                display: grid;
+                                grid-template-columns:
+                                    repeat(auto-fit, minmax(180px, 1fr));
+                                gap: 18px;
+                                margin-top: 20px;
+                            ">
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Persona
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoExternoEncontrado.nombrePersona}">
+
+                                Juan P&eacute;rez
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Documento
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoExternoEncontrado.documento}">
+
+                                123456789
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Empresa
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoExternoEncontrado.empresa}">
+
+                                Empresa externa
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Tipo
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoExternoEncontrado.tipoEquipo}">
+
+                                Laptop
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Marca
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoExternoEncontrado.marca}">
+
+                                Dell
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Modelo
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoExternoEncontrado.modelo}">
+
+                                Latitude
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small
+                                    style="color: #667085;">
+
+                                Serial
+
+                            </small>
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                    "
+                                    th:text="${equipoExternoEncontrado.serial}">
+
+                                ABC123
+
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     RESUMEN
+                     ================================================= -->
+
+                <div
+                        th:if="${resultadoSeleccionado != null}"
+                        class="tarjeta"
+                        style="margin-top: 20px;">
+
+
+                    <div class="barra-superior">
+
+                        <h2>
+                            Resumen
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                            style="
+                                display: grid;
+                                grid-template-columns:
+                                    repeat(auto-fit, minmax(180px, 1fr));
+                                gap: 18px;
+                                margin-top: 20px;
+                            ">
+
+
+                        <!-- TOTAL -->
+
+                        <div
+                                style="
+                                    padding: 18px;
+                                    border: 1px solid #eaecf0;
+                                    border-radius: 10px;
+                                ">
+
+                            <small
+                                    style="color: #667085;">
+
+                                Total de movimientos
+
+                            </small>
+
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        font-size: 25px;
+                                        margin-top: 7px;
+                                    "
+                                    th:text="${totalMovimientos}">
+
+                                0
+
+                            </strong>
+
+                        </div>
+
+
+                        <!-- &Uacute;LTIMO MOVIMIENTO -->
+
+                        <div
+                                style="
+                                    padding: 18px;
+                                    border: 1px solid #eaecf0;
+                                    border-radius: 10px;
+                                ">
+
+                            <small
+                                    style="color: #667085;">
+
+                                &Uacute;ltimo movimiento
+
+                            </small>
+
+
+                            <strong
+                                    th:if="${ultimoMovimiento != null}"
+                                    style="
+                                        display: block;
+                                        margin-top: 7px;
+                                    "
+                                    th:text="${ultimoMovimiento.tipo}">
+
+                                SALIDA
+
+                            </strong>
+
+
+                            <strong
+                                    th:if="${ultimoMovimiento == null}"
+                                    style="
+                                        display: block;
+                                        margin-top: 7px;
+                                    ">
+
+                                Sin movimientos
+
+                            </strong>
+
+
+                            <small
+                                    th:if="${ultimoMovimiento != null}"
+                                    style="
+                                        display: block;
+                                        margin-top: 5px;
+                                        color: #667085;
+                                    "
+                                    th:text="${#temporals.format(
+                                        ultimoMovimiento.fechaHora,
+                                        'dd/MM/yyyy HH:mm:ss')}">
+
+                                26/08/2026 07:00:00
+
+                            </small>
+
+                        </div>
+
+
+                        <!-- ESTADO -->
+
+                        <div
+                                style="
+                                    padding: 18px;
+                                    border: 1px solid #eaecf0;
+                                    border-radius: 10px;
+                                ">
+
+                            <small
+                                    style="color: #667085;">
+
+                                Estado actual
+
+                            </small>
+
+
+                            <strong
+                                    style="
+                                        display: block;
+                                        margin-top: 7px;
+                                    "
+                                    th:text="${estadoActual}">
+
+                                DENTRO
+
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     HISTORIAL
+                     ================================================= -->
+
+                <div
+                        th:if="${resultadoSeleccionado != null}"
+                        class="tarjeta"
+                        style="margin-top: 20px;">
+
+
+                    <div class="barra-superior">
+
+                        <div>
+
+                            <h2>
+                                Historial de movimientos
+                            </h2>
+
+
+                            <p
+                                    style="
+                                        margin: 7px 0 0;
+                                        color: #667085;
+                                        font-size: 14px;
+                                    "
+                                    th:if="${totalMovimientos > 0}">
+
+                                Mostrando
+                                <strong
+                                        th:text="${desdeMovimiento}">
+                                    1
+                                </strong>
+                                -
+                                <strong
+                                        th:text="${hastaMovimiento}">
+                                    20
+                                </strong>
+                                de
+                                <strong
+                                        th:text="${totalMovimientos}">
+                                    48
+                                </strong>
+                                movimientos.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             GENERAR REPORTE PDF
+                             ================================================= -->
+
+                        <a
+                                th:if="${resultadoSeleccionado != null and resultadoSeleccionado.tipo == 'SONOCO'}"
+                                th:href="@{/admin/movimientos/reporte(
+                                    tipo=${resultadoSeleccionado.tipo},
+                                    id=${resultadoSeleccionado.id}
+                                )}"
+                                class="btn-registrar"
+                                target="_blank">
+
+                            &#128196; Generar reporte
+
+                        </a>
+
+
+                        <a
+                                th:if="${resultadoSeleccionado != null and resultadoSeleccionado.tipo == 'EXTERNO'}"
+                                th:href="@{/admin/movimientos/reporte(
+                                    tipo=${resultadoSeleccionado.tipo},
+                                    id=${resultadoSeleccionado.id}
+                                )}"
+                                class="btn-registrar"
+                                target="_blank">
+
+                            &#128196; Generar reporte
+
+                        </a>
+
+
+                    </div>
+
+
+                    <!-- =================================================
+                         TABLA
+                         ================================================= -->
+
+                    <div class="tabla-contenedor">
+
+
+                        <table>
+
+
+                            <thead>
+
+                            <tr>
+
+                                <th>
+                                    ID
+                                </th>
+
+                                <th>
+                                    Serial
+                                </th>
+
+                                <th>
+                                    Origen
+                                </th>
+
+                                <th>
+                                    Tipo
+                                </th>
+
+                                <th>
+                                    Usuario de Porter&iacute;a
+                                </th>
+
+                                <th>
+                                    Fecha y hora
+                                </th>
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+
+                            <tr
+                                    th:each="movimiento : ${movimientos}">
+
+
+                                <td
+                                        th:text="${movimiento.id}">
+
+                                    1
+
+                                </td>
+
+
+                                <td
+                                        th:text="${movimiento.serial}">
+
+                                    5CG24012L1
+
+                                </td>
+
+
+                                <td>
+
+
+                                    <span
+                                            th:if="${serialesSonoco.contains(movimiento.serial)}"
+                                            style="
+                                                display: inline-block;
+                                                background: #e8f1ff;
+                                                color: #155eef;
+                                                padding: 6px 10px;
+                                                border-radius: 8px;
+                                                font-weight: 600;
+                                            ">
+
+                                        &#128187; SONOCO
+
+                                    </span>
+
+
+                                    <span
+                                            th:if="${serialesExternos.contains(movimiento.serial)}"
+                                            style="
+                                                display: inline-block;
+                                                background: #fff3e0;
+                                                color: #b54708;
+                                                padding: 6px 10px;
+                                                border-radius: 8px;
+                                                font-weight: 600;
+                                            ">
+
+                                        &#128196; EXTERNO
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+
+                                    <span
+                                            th:if="${movimiento.tipo == 'SALIDA'}"
+                                            class="estado estado-fuera">
+
+                                        SALIDA
+
+                                    </span>
+
+
+                                    <span
+                                            th:if="${movimiento.tipo == 'ENTRADA'}"
+                                            class="estado estado-dentro">
+
+                                        ENTRADA
+
+                                    </span>
+
+
+                                    <span
+                                            th:if="${movimiento.tipo == 'INGRESO'}"
+                                            style="
+                                                display: inline-block;
+                                                background: #fff3e0;
+                                                color: #b54708;
+                                                padding: 6px 10px;
+                                                border-radius: 8px;
+                                                font-weight: 600;
+                                            ">
+
+                                        INGRESO
+
+                                    </span>
+
+
+                                    <span
+                                            th:if="${movimiento.tipo != 'SALIDA'
+                                                   and movimiento.tipo != 'ENTRADA'
+                                                   and movimiento.tipo != 'INGRESO'}"
+                                            th:text="${movimiento.tipo}">
+
+                                        MOVIMIENTO
+
+                                    </span>
+
+                                </td>
+
+
+                                <td
+                                        th:text="${movimiento.usuarioPorteria}">
+
+                                    porteria
+
+                                </td>
+
+
+                                <td
+                                        th:text="${#temporals.format(
+                                            movimiento.fechaHora,
+                                            'dd/MM/yyyy HH:mm:ss')}">
+
+                                    26/08/2026 07:00:00
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- SIN MOVIMIENTOS -->
+
+                            <tr
+                                    th:if="${#lists.isEmpty(movimientos)}">
+
+                                <td
+                                        colspan="6"
+                                        style="
+                                            text-align: center;
+                                            padding: 35px;
+                                            color: #667085;
+                                        ">
+
+                                    No hay movimientos registrados
+                                    para este equipo.
+
+                                </td>
+
+                            </tr>
+
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                    <!-- =================================================
+                         PAGINACI&Oacute;N
+                         ================================================= -->
+
+                    <div
+                            th:if="${totalPaginas > 1}"
+                            style="
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                gap: 8px;
+                                margin-top: 25px;
+                                flex-wrap: wrap;
+                            ">
+
+
+                        <!-- ANTERIOR -->
+
+                        <a
+                                th:if="${paginaActual > 0}"
+                                th:href="@{/admin/movimientos/buscar(
+                                    valor=${valorBuscado},
+                                    pagina=${paginaActual - 1}
+                                )}"
+                                class="volver">
+
+                            &#8592; Anterior
+
+                        </a>
+
+
+                        <!-- P&Aacute;GINAS -->
+
+                        <span
+                                th:each="pagina : ${#numbers.sequence(0, totalPaginas - 1)}">
+
+
+                            <a
+                                    th:if="${pagina != paginaActual}"
+                                    th:href="@{/admin/movimientos/buscar(
+                                        valor=${valorBuscado},
+                                        pagina=${pagina}
+                                    )}"
+                                    style="
+                                        display: inline-block;
+                                        padding: 8px 12px;
+                                        border: 1px solid #d0d5dd;
+                                        border-radius: 7px;
+                                        text-decoration: none;
+                                        color: #344054;
+                                        margin: 2px;
+                                    "
+                                    th:text="${pagina + 1}">
+
+                                1
+
+                            </a>
+
+
+                            <span
+                                    th:if="${pagina == paginaActual}"
+                                    style="
+                                        display: inline-block;
+                                        padding: 8px 12px;
+                                        border-radius: 7px;
+                                        background: #155eef;
+                                        color: white;
+                                        font-weight: 600;
+                                        margin: 2px;
+                                    "
+                                    th:text="${pagina + 1}">
+
+                                1
+
+                            </span>
+
+
+                        </span>
+
+
+                        <!-- SIGUIENTE -->
+
+                        <a
+                                th:if="${paginaActual + 1 < totalPaginas}"
+                                th:href="@{/admin/movimientos/buscar(
+                                    valor=${valorBuscado},
+                                    pagina=${paginaActual + 1}
+                                )}"
+                                class="volver">
+
+                            Siguiente &#8594;
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SIN RESULTADO
+                 ================================================= -->
+
+            <div
+                    th:if="${busquedaRealizada
+                            and #lists.isEmpty(resultados)
+                            and resultadoSeleccionado == null}"
+                    class="tarjeta"
+                    style="
+                        margin-top: 25px;
+                        text-align: center;
+                        padding: 45px;
+                    ">
+
+
+                <div
+                        style="
+                            font-size: 40px;
+                            margin-bottom: 12px;
+                        ">
+
+                    &#128269;
+
+                </div>
+
+
+                <h2>
+                    No se encontr&oacute; el equipo
+                </h2>
+
+
+                <p
+                        style="
+                            color: #667085;
+                        ">
+
+                    No encontramos un equipo o persona
+                    relacionado con:
+
+                    <strong
+                            th:text="${valorBuscado}">
+
+                        b&uacute;squeda
+
+                    </strong>
+
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

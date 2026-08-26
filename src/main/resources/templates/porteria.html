@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Porter&iacute;a | Control de Equipos Sonoco</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+
+<body class="porteria-body">
+
+
+<div class="layout">
+
+
+    <!-- =====================================================
+         BARRA LATERAL
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo-container">
+
+            <img
+                    src="/images/logo-sonoco.png"
+                    alt="Sonoco"
+                    class="logo">
+
+        </div>
+
+
+        <!-- MEN&Uacute; -->
+
+        <nav class="menu">
+
+
+            <!-- CONTROL DE EQUIPOS -->
+
+            <a
+                    href="/admin/equipos/porteria"
+                    class="activo">
+
+                &#128187; Control de equipos
+
+            </a>
+
+
+            <!-- EQUIPOS TEMPORALES -->
+
+            <a
+                    href="/porteria/equipos-temporales">
+
+                &#128196; Equipos temporales
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- CERRAR SESI&Oacute;N -->
+
+        <div class="logout">
+
+            <form
+                    action="/logout"
+                    method="post">
+
+                <button type="submit">
+
+                    &#128682; Cerrar sesi&oacute;n
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="contenido">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+
+            <div class="titulo-header">
+
+                CONTROL DE EQUIPOS
+                <span>| SONOCO</span>
+
+            </div>
+
+
+            <div class="usuario-header">
+
+                <strong>
+                    Porter&iacute;a
+                </strong>
+
+                <span>
+                    PORTERIA
+                </span>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENIDO
+             ================================================= -->
+
+        <section class="area porteria-area">
+
+
+            <!-- =================================================
+                 MENSAJE DE &Eacute;XITO
+                 ================================================= -->
+
+            <div
+                    th:if="${mensaje}"
+                    class="mensaje-porteria mensaje-exito">
+
+                <span class="mensaje-icon">
+                    &#10004;
+                </span>
+
+                <span th:text="${mensaje}">
+                    Operaci&oacute;n realizada correctamente.
+                </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 MENSAJE DE ERROR
+                 ================================================= -->
+
+            <div
+                    th:if="${error}"
+                    class="mensaje-porteria mensaje-error">
+
+                <span class="mensaje-icon">
+                    !
+                </span>
+
+                <span th:text="${error}">
+                    No se pudo realizar la operaci&oacute;n.
+                </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 ESC&Aacute;NER
+                 ================================================= -->
+
+            <div class="porteria-scanner">
+
+
+                <!-- &Iacute;CONO PORT&Aacute;TIL -->
+
+                <div class="scanner-icon">
+
+                    &#128187;
+
+                </div>
+
+
+                <h2>
+
+                    Escanear equipo
+
+                </h2>
+
+
+                <!-- FORMULARIO -->
+
+                <form
+                        action="/admin/equipos/porteria/buscar"
+                        method="get"
+                        class="scanner-form">
+
+
+                    <input
+                            type="text"
+                            id="serial"
+                            name="serial"
+                            placeholder="Escanee el serial o c&oacute;digo interno"
+                            autocomplete="off"
+                            autofocus
+                            required>
+
+
+                    <button
+                            type="submit"
+                            class="btn-escanear">
+
+                        &#128269; Consultar equipo
+
+                    </button>
+
+
+                </form>
+
+
+                <small>
+
+                    Tambi&eacute;n puede escribir el serial o el c&oacute;digo interno manualmente.
+
+                </small>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 RESULTADO DEL EQUIPO
+                 ================================================= -->
+
+            <div
+                    th:if="${equipo}"
+                    class="equipo-porteria">
+
+
+                <!-- =================================================
+                     CABECERA DEL EQUIPO
+                     ================================================= -->
+
+                <div class="equipo-porteria-header">
+
+
+                    <div>
+
+                        <span class="resultado-label">
+
+                            EQUIPO ENCONTRADO
+
+                        </span>
+
+
+                        <h2
+                                th:text="${equipo.codigoInterno ?: 'Sin código'}">
+
+                            EQ-000001
+
+                        </h2>
+
+                        <small
+                                style="display:block;margin-top:5px;color:#667085;"
+                                th:text="${equipo.serial ?: 'Sin serial'}">
+
+                            5CG24012P7
+
+                        </small>
+
+
+                    </div>
+
+
+                    <!-- ESTADO DENTRO -->
+
+                    <span
+                            th:if="${equipo.estado == 'DENTRO'}"
+                            class="estado estado-dentro">
+
+                        DENTRO
+
+                    </span>
+
+
+                    <!-- ESTADO FUERA -->
+
+                    <span
+                            th:if="${equipo.estado == 'FUERA'}"
+                            class="estado estado-fuera">
+
+                        FUERA
+
+                    </span>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     INFORMACI&Oacute;N
+                     ================================================= -->
+
+                <div class="equipo-datos">
+
+
+                    <!-- CÓDIGO INTERNO -->
+
+                    <div class="dato-equipo">
+
+                        <span>
+                            Código interno
+                        </span>
+
+                        <strong th:text="${equipo.codigoInterno ?: 'Sin código'}">
+                            EQ-000001
+                        </strong>
+
+                    </div>
+
+
+                    <!-- AF -->
+
+                    <div class="dato-equipo">
+
+                        <span>
+                            AF
+                        </span>
+
+                        <strong
+                                th:text="${equipo.af}">
+
+                            L035
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- DEPARTAMENTO -->
+
+                    <div class="dato-equipo">
+
+                        <span>
+                            Departamento
+                        </span>
+
+                        <strong
+                                th:text="${equipo.departamento}">
+
+                            IT
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- USUARIO -->
+
+                    <div class="dato-equipo">
+
+                        <span>
+                            Usuario
+                        </span>
+
+                        <strong
+                                th:text="${equipo.usuario}">
+
+                            Adriana Gomez - Prestamo
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- AUTORIZACI&Oacute;N -->
+
+                    <div class="dato-equipo">
+
+                        <span>
+                            Autorizaci&oacute;n
+                        </span>
+
+
+                        <!-- APROBADO -->
+
+                        <strong
+                                th:if="${equipo.autorizacion == 'APROBADO'}"
+                                class="texto-autorizado">
+
+                            &#10004; APROBADO
+
+                        </strong>
+
+
+                        <!-- NO AUTORIZADO -->
+
+                        <strong
+                                th:if="${equipo.autorizacion != 'APROBADO'}"
+                                class="texto-no-autorizado">
+
+                            &#10008; NO AUTORIZADO
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     ACCIONES
+                     ================================================= -->
+
+                <div class="accion-porteria">
+
+
+                    <!-- =================================================
+                         SALIDA AUTORIZADA
+                         ================================================= -->
+
+                    <div
+                            th:if="${equipo.estado == 'DENTRO'
+                                   and equipo.autorizacion == 'APROBADO'}"
+                            class="accion-autorizada">
+
+
+                        <div>
+
+                            <strong>
+
+                                Salida autorizada
+
+                            </strong>
+
+
+                            <span>
+
+                                Este equipo puede salir de Sonoco.
+
+                            </span>
+
+                        </div>
+
+
+                        <form
+                                th:action="@{/admin/equipos/porteria/salida/{id}(id=${equipo.id})}"
+                                method="post">
+
+
+                            <button
+                                    type="submit"
+                                    class="btn-salida">
+
+                                Registrar salida
+
+                            </button>
+
+
+                        </form>
+
+
+                    </div>
+
+
+                    <!-- =================================================
+                         SALIDA BLOQUEADA
+                         ================================================= -->
+
+                    <div
+                            th:if="${equipo.estado == 'DENTRO'
+                                   and equipo.autorizacion != 'APROBADO'}"
+                            class="accion-bloqueada">
+
+
+                        <div>
+
+                            <strong>
+
+                                Salida bloqueada
+
+                            </strong>
+
+
+                            <span>
+
+                                Este equipo no tiene autorizaci&oacute;n de salida.
+
+                            </span>
+
+                        </div>
+
+
+                        <span class="bloqueado-icon">
+
+                            &#128683;
+
+                        </span>
+
+
+                    </div>
+
+
+                    <!-- =================================================
+                         ENTRADA
+                         ================================================= -->
+
+                    <div
+                            th:if="${equipo.estado == 'FUERA'}"
+                            class="accion-entrada">
+
+
+                        <div>
+
+                            <strong>
+
+                                Equipo fuera de Sonoco
+
+                            </strong>
+
+
+                            <span>
+
+                                Registre el ingreso del equipo.
+
+                            </span>
+
+                        </div>
+
+
+                        <form
+                                th:action="@{/admin/equipos/porteria/entrada/{id}(id=${equipo.id})}"
+                                method="post">
+
+
+                            <button
+                                    type="submit"
+                                    class="btn-entrada">
+
+                                Registrar entrada
+
+                            </button>
+
+
+                        </form>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- =========================================================
+     ENFOCAR AUTOM&Aacute;TICAMENTE EL CAMPO
+     ========================================================= -->
+
+<script>
+
+    window.addEventListener("load", function () {
+
+        const campo = document.getElementById("serial");
+
+        if (campo) {
+
+            campo.focus();
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

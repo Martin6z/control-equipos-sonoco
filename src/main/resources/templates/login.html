@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Inicio de sesión | Sonoco</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+
+<body class="login-body">
+
+
+<div class="login-container">
+
+
+    <!-- =====================================================
+         LOGO
+         ===================================================== -->
+
+    <div class="login-logo">
+
+    <img
+        src="/images/logo-sonoco.png"
+        alt="Sonoco"
+        style="display:block; width:190px; height:auto; margin:0 auto;">
+
+</div>
+
+
+    <!-- =====================================================
+         TÍTULO
+         ===================================================== -->
+
+    <div class="login-header">
+
+        <h1>
+            Control de Equipos
+        </h1>
+
+        <p>
+            SONOCO
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         FORMULARIO
+         ===================================================== -->
+
+    <div class="login-card">
+
+
+        <h2>
+            Inicio de sesión
+        </h2>
+
+
+        <p class="login-subtitle">
+            Ingrese sus credenciales para continuar
+        </p>
+
+
+        <!-- =================================================
+             MENSAJE DE ERROR
+             ================================================= -->
+
+        <div
+                th:if="${param.error}"
+                class="login-error">
+
+            Usuario o contraseña incorrectos.
+
+        </div>
+
+
+        <!-- =================================================
+             MENSAJE DE LOGOUT
+             ================================================= -->
+
+        <div
+                th:if="${param.logout}"
+                class="login-success">
+
+            Sesión cerrada correctamente.
+
+        </div>
+
+
+        <!-- =================================================
+             LOGIN
+             ================================================= -->
+
+        <form
+                action="/login"
+                method="post">
+
+
+            <!-- USUARIO -->
+
+            <div class="login-field">
+
+                <label for="username">
+
+                    Usuario
+
+                </label>
+
+
+                <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Ingrese su usuario"
+                        autocomplete="username"
+                        required>
+
+            </div>
+
+
+            <!-- CONTRASE�'A -->
+
+            <div class="login-field">
+
+                <label for="password">
+
+                    Contraseña
+
+                </label>
+
+
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Ingrese su contraseña"
+                        autocomplete="current-password"
+                        required>
+
+            </div>
+
+
+            <!-- BOT�"N -->
+
+            <button
+                    type="submit"
+                    class="login-button">
+
+                INGRESAR
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         PIE
+         ===================================================== -->
+
+    <div class="login-footer">
+
+        Sistema de Control de Equipos
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
+
