@@ -9,7 +9,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Porter&iacute;a | Control de Equipos Sonoco</title>
+    <title>Portería | Control de Equipos Sonoco</title>
 
     <link rel="stylesheet"
           th:href="@{/css/style.css}">
@@ -42,7 +42,7 @@
         </div>
 
 
-        <!-- MEN&Uacute; -->
+        <!-- MENÚ -->
 
         <nav class="menu">
 
@@ -53,7 +53,7 @@
                     href="/admin/equipos/porteria"
                     class="activo">
 
-                &#128187; Control de equipos
+                🖥️ Control de equipos
 
             </a>
 
@@ -63,7 +63,7 @@
             <a
                     href="/porteria/equipos-temporales">
 
-                &#128196; Equipos temporales
+                📄 Equipos temporales
 
             </a>
 
@@ -71,7 +71,7 @@
         </nav>
 
 
-        <!-- CERRAR SESI&Oacute;N -->
+        <!-- CERRAR SESIÓN -->
 
         <div class="logout">
 
@@ -81,7 +81,7 @@
 
                 <button type="submit">
 
-                    &#128682; Cerrar sesi&oacute;n
+                    🚪 Cerrar sesión
 
                 </button>
 
@@ -116,7 +116,7 @@
             <div class="usuario-header">
 
                 <strong>
-                    Porter&iacute;a
+                    Portería
                 </strong>
 
                 <span>
@@ -137,19 +137,19 @@
 
 
             <!-- =================================================
-                 MENSAJE DE &Eacute;XITO
+                 MENSAJE DE ÉXITO
                  ================================================= -->
 
             <div
-                    th:if="${mensaje}"
+                    th:if="${mensaje != null and tipoMensaje == 'exito'}"
                     class="mensaje-porteria mensaje-exito">
 
                 <span class="mensaje-icon">
-                    &#10004;
+                    ✓
                 </span>
 
                 <span th:text="${mensaje}">
-                    Operaci&oacute;n realizada correctamente.
+                    Operación realizada correctamente.
                 </span>
 
             </div>
@@ -160,32 +160,32 @@
                  ================================================= -->
 
             <div
-                    th:if="${error}"
+                    th:if="${mensaje != null and tipoMensaje == 'error'}"
                     class="mensaje-porteria mensaje-error">
 
                 <span class="mensaje-icon">
                     !
                 </span>
 
-                <span th:text="${error}">
-                    No se pudo realizar la operaci&oacute;n.
+                <span th:text="${mensaje}">
+                    No se pudo realizar la operación.
                 </span>
 
             </div>
 
 
             <!-- =================================================
-                 ESC&Aacute;NER
+                 ESCÁNER
                  ================================================= -->
 
             <div class="porteria-scanner">
 
 
-                <!-- &Iacute;CONO PORT&Aacute;TIL -->
+                <!-- ÍCONO -->
 
                 <div class="scanner-icon">
 
-                    &#128187;
+                    🖥️
 
                 </div>
 
@@ -209,7 +209,8 @@
                             type="text"
                             id="serial"
                             name="serial"
-                            placeholder="Escanee el serial o c&oacute;digo interno"
+                            th:value="${serialBuscado}"
+                            placeholder="Escanee el serial o código interno"
                             autocomplete="off"
                             autofocus
                             required>
@@ -219,7 +220,7 @@
                             type="submit"
                             class="btn-escanear">
 
-                        &#128269; Consultar equipo
+                        🔍 Consultar equipo
 
                     </button>
 
@@ -229,7 +230,7 @@
 
                 <small>
 
-                    Tambi&eacute;n puede escribir el serial o el c&oacute;digo interno manualmente.
+                    También puede escribir el serial o el código interno manualmente.
 
                 </small>
 
@@ -238,11 +239,11 @@
 
 
             <!-- =================================================
-                 RESULTADO DEL EQUIPO
+                 EQUIPO ENCONTRADO
                  ================================================= -->
 
             <div
-                    th:if="${equipo}"
+                    th:if="${equipo != null}"
                     class="equipo-porteria">
 
 
@@ -263,19 +264,27 @@
 
 
                         <h2
-                                th:text="${equipo.codigoInterno ?: 'Sin código'}">
+                                th:text="${equipo.codigoInterno != null
+                                         and !#strings.isEmpty(equipo.codigoInterno)
+                                         ? equipo.codigoInterno
+                                         : equipo.serial}">
 
-                            EQ-000001
+                            EQ-000042
 
                         </h2>
 
-                        <small
-                                style="display:block;margin-top:5px;color:#667085;"
-                                th:text="${equipo.serial ?: 'Sin serial'}">
 
-                            5CG24012P7
+                        <span
+                                style="display:block;
+                                       margin-top:4px;
+                                       color:#667085;
+                                       font-weight:500;"
+                                th:if="${equipo.serial != null}"
+                                th:text="${equipo.serial}">
 
-                        </small>
+                            5CG24012L1
+
+                        </span>
 
 
                     </div>
@@ -307,7 +316,7 @@
 
 
                 <!-- =================================================
-                     INFORMACI&Oacute;N
+                     INFORMACIÓN
                      ================================================= -->
 
                 <div class="equipo-datos">
@@ -321,8 +330,35 @@
                             Código interno
                         </span>
 
-                        <strong th:text="${equipo.codigoInterno ?: 'Sin código'}">
-                            EQ-000001
+                        <strong
+                                th:text="${equipo.codigoInterno != null
+                                         and !#strings.isEmpty(equipo.codigoInterno)
+                                         ? equipo.codigoInterno
+                                         : 'Sin código'}">
+
+                            EQ-000042
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- SERIAL -->
+
+                    <div class="dato-equipo">
+
+                        <span>
+                            Serial
+                        </span>
+
+                        <strong
+                                th:text="${equipo.serial != null
+                                         and !#strings.isEmpty(equipo.serial)
+                                         ? equipo.serial
+                                         : 'Sin serial'}">
+
+                            5CG24012L1
+
                         </strong>
 
                     </div>
@@ -337,9 +373,12 @@
                         </span>
 
                         <strong
-                                th:text="${equipo.af}">
+                                th:text="${equipo.af != null
+                                         and !#strings.isEmpty(equipo.af)
+                                         ? equipo.af
+                                         : '-'}">
 
-                            L035
+                            L036
 
                         </strong>
 
@@ -355,7 +394,10 @@
                         </span>
 
                         <strong
-                                th:text="${equipo.departamento}">
+                                th:text="${equipo.departamento != null
+                                         and !#strings.isEmpty(equipo.departamento)
+                                         ? equipo.departamento
+                                         : '-'}">
 
                             IT
 
@@ -373,31 +415,40 @@
                         </span>
 
                         <strong
-                                th:text="${equipo.usuario}">
+                                th:text="${equipo.usuario != null
+                                         and !#strings.isEmpty(equipo.usuario)
+                                         ? equipo.usuario
+                                         : '-'}">
 
-                            Adriana Gomez - Prestamo
+                            Ronald Benavides
 
                         </strong>
 
                     </div>
 
 
-                    <!-- AUTORIZACI&Oacute;N -->
+                    <!-- =================================================
+                         AUTORIZACIÓN
+                         ================================================= -->
 
                     <div class="dato-equipo">
 
+
                         <span>
-                            Autorizaci&oacute;n
+
+                            Autorización
+
                         </span>
 
 
-                        <!-- APROBADO -->
+                        <!-- AUTORIZADO -->
 
                         <strong
-                                th:if="${equipo.autorizacion == 'APROBADO'}"
+                                th:if="${equipo.autorizacion != null
+                                       and equipo.autorizacion.equalsIgnoreCase('APROBADO')}"
                                 class="texto-autorizado">
 
-                            &#10004; APROBADO
+                            ✓ APROBADO
 
                         </strong>
 
@@ -405,12 +456,53 @@
                         <!-- NO AUTORIZADO -->
 
                         <strong
-                                th:if="${equipo.autorizacion != 'APROBADO'}"
+                                th:unless="${equipo.autorizacion != null
+                                           and equipo.autorizacion.equalsIgnoreCase('APROBADO')}"
                                 class="texto-no-autorizado">
 
-                            &#10008; NO AUTORIZADO
+                            ✗ NO AUTORIZADO
 
                         </strong>
+
+
+                    </div>
+
+
+                    <!-- =================================================
+                         PRIVILEGIO DE SALIDA
+                         ================================================= -->
+
+                    <div class="dato-equipo">
+
+
+                        <span>
+
+                            Privilegio de salida
+
+                        </span>
+
+
+                        <!-- PRIVILEGIO ACTIVO -->
+
+                        <strong
+                                th:if="${equipo.privilegioSalida}"
+                                class="texto-autorizado">
+
+                            ✓ PRIVILEGIO ACTIVO
+
+                        </strong>
+
+
+                        <!-- SIN PRIVILEGIO -->
+
+                        <strong
+                                th:unless="${equipo.privilegioSalida}"
+                                class="texto-no-autorizado">
+
+                            ✗ SIN PRIVILEGIO
+
+                        </strong>
+
 
                     </div>
 
@@ -426,29 +518,85 @@
 
 
                     <!-- =================================================
-                         SALIDA AUTORIZADA
+                         SALIDA PERMITIDA POR PRIVILEGIO
                          ================================================= -->
 
                     <div
                             th:if="${equipo.estado == 'DENTRO'
-                                   and equipo.autorizacion == 'APROBADO'}"
+                                   and equipo.privilegioSalida}"
                             class="accion-autorizada">
 
 
                         <div>
 
+
                             <strong>
 
-                                Salida autorizada
+                                ✓ Salida permitida por privilegio
 
                             </strong>
 
 
                             <span>
 
-                                Este equipo puede salir de Sonoco.
+                                Este equipo tiene privilegio permanente
+                                de salida y no requiere autorización individual.
 
                             </span>
+
+
+                        </div>
+
+
+                        <form
+                                th:action="@{/admin/equipos/porteria/salida/{id}(id=${equipo.id})}"
+                                method="post">
+
+
+                            <button
+                                    type="submit"
+                                    class="btn-salida">
+
+                                Registrar salida
+
+                            </button>
+
+
+                        </form>
+
+
+                    </div>
+
+
+                    <!-- =================================================
+                         SALIDA PERMITIDA POR AUTORIZACIÓN
+                         ================================================= -->
+
+                    <div
+                            th:if="${equipo.estado == 'DENTRO'
+                                   and !equipo.privilegioSalida
+                                   and equipo.autorizacion != null
+                                   and equipo.autorizacion.equalsIgnoreCase('APROBADO')}"
+                            class="accion-autorizada">
+
+
+                        <div>
+
+
+                            <strong>
+
+                                ✓ Salida autorizada
+
+                            </strong>
+
+
+                            <span>
+
+                                Este equipo tiene una autorización
+                                individual aprobada.
+
+                            </span>
+
 
                         </div>
 
@@ -479,11 +627,14 @@
 
                     <div
                             th:if="${equipo.estado == 'DENTRO'
-                                   and equipo.autorizacion != 'APROBADO'}"
+                                   and !equipo.privilegioSalida
+                                   and (equipo.autorizacion == null
+                                        or !equipo.autorizacion.equalsIgnoreCase('APROBADO'))}"
                             class="accion-bloqueada">
 
 
                         <div>
+
 
                             <strong>
 
@@ -494,16 +645,18 @@
 
                             <span>
 
-                                Este equipo no tiene autorizaci&oacute;n de salida.
+                                Este equipo no tiene autorización de salida
+                                ni privilegio permanente.
 
                             </span>
+
 
                         </div>
 
 
                         <span class="bloqueado-icon">
 
-                            &#128683;
+                            🚫
 
                         </span>
 
@@ -522,6 +675,7 @@
 
                         <div>
 
+
                             <strong>
 
                                 Equipo fuera de Sonoco
@@ -534,6 +688,7 @@
                                 Registre el ingreso del equipo.
 
                             </span>
+
 
                         </div>
 
@@ -574,7 +729,7 @@
 
 
 <!-- =========================================================
-     ENFOCAR AUTOM&Aacute;TICAMENTE EL CAMPO
+     ENFOCAR AUTOMÁTICAMENTE EL CAMPO
      ========================================================= -->
 
 <script>

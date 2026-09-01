@@ -32,7 +32,6 @@ public class EquipoController {
         this.codigoInternoService = codigoInternoService;
     }
 
-
     // ============================================================
     // ADMIN - LISTADO Y BUSCADOR
     // ============================================================
@@ -60,7 +59,6 @@ public class EquipoController {
 
             equipos = equipoRepository.findAll();
         }
-
 
         model.addAttribute("equipos", equipos);
 
@@ -97,7 +95,6 @@ public class EquipoController {
         return "equipos";
     }
 
-
     // ============================================================
     // NUEVO EQUIPO
     // ============================================================
@@ -109,12 +106,12 @@ public class EquipoController {
 
         equipo.setEstado("DENTRO");
         equipo.setAutorizacion("PENDIENTE");
+        equipo.setPrivilegioSalida(false);
 
         model.addAttribute("equipo", equipo);
 
         return "equipo-form";
     }
-
 
     // ============================================================
     // EDITAR EQUIPO
@@ -137,7 +134,6 @@ public class EquipoController {
         return "equipo-form";
     }
 
-
     // ============================================================
     // GUARDAR EQUIPO
     // ============================================================
@@ -152,25 +148,23 @@ public class EquipoController {
             equipo.setEstado("DENTRO");
         }
 
-
         if (equipo.getAutorizacion() == null ||
                 equipo.getAutorizacion().isBlank()) {
 
             equipo.setAutorizacion("PENDIENTE");
         }
 
-
         equipoRepository.save(equipo);
 
         codigoInternoService.asegurarCodigo(equipo);
+
         equipoRepository.save(equipo);
 
         return "redirect:/admin/equipos";
     }
 
-
     // ============================================================
-    // APROBAR SALIDA
+    // APROBAR SALIDA INDIVIDUAL
     // ============================================================
 
     @PostMapping("/aprobar/{id}")
@@ -184,7 +178,6 @@ public class EquipoController {
                         )
                 );
 
-
         if ("DENTRO".equalsIgnoreCase(equipo.getEstado())) {
 
             equipo.setAutorizacion("APROBADO");
@@ -192,13 +185,11 @@ public class EquipoController {
             equipoRepository.save(equipo);
         }
 
-
         return "redirect:/admin/equipos";
     }
 
-
     // ============================================================
-    // REVOCAR AUTORIZACIÓN
+    // REVOCAR AUTORIZACIÓN INDIVIDUAL
     // ============================================================
 
     @PostMapping("/revocar/{id}")
@@ -212,7 +203,6 @@ public class EquipoController {
                         )
                 );
 
-
         equipo.setAutorizacion("PENDIENTE");
 
         equipoRepository.save(equipo);
@@ -220,6 +210,49 @@ public class EquipoController {
         return "redirect:/admin/equipos";
     }
 
+    // ============================================================
+    // CONCEDER PRIVILEGIO PERMANENTE
+    // ============================================================
+
+    @PostMapping("/conceder-privilegio/{id}")
+    public String concederPrivilegio(
+            @PathVariable Long id) {
+
+        Equipo equipo = equipoRepository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Equipo no encontrado: " + id
+                        )
+                );
+
+        equipo.setPrivilegioSalida(true);
+
+        equipoRepository.save(equipo);
+
+        return "redirect:/admin/equipos";
+    }
+
+    // ============================================================
+    // REVOCAR PRIVILEGIO PERMANENTE
+    // ============================================================
+
+    @PostMapping("/revocar-privilegio/{id}")
+    public String revocarPrivilegio(
+            @PathVariable Long id) {
+
+        Equipo equipo = equipoRepository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Equipo no encontrado: " + id
+                        )
+                );
+
+        equipo.setPrivilegioSalida(false);
+
+        equipoRepository.save(equipo);
+
+        return "redirect:/admin/equipos";
+    }
 
     // ============================================================
     // ELIMINAR
@@ -234,7 +267,6 @@ public class EquipoController {
         return "redirect:/admin/equipos";
     }
 
-
     // ============================================================
     // PORTERÍA
     // ============================================================
@@ -245,7 +277,6 @@ public class EquipoController {
         return "porteria";
     }
 
-
     // ============================================================
     // BUSCAR EQUIPO DESDE PORTERÍA
     // ============================================================
@@ -255,7 +286,8 @@ public class EquipoController {
             @RequestParam String serial,
             Model model) {
 
-        String codigoBuscado = serial == null ? "" : serial.trim();
+        String codigoBuscado =
+                serial == null ? "" : serial.trim();
 
         Equipo equipo = equipoRepository
                 .findBySerial(codigoBuscado)
@@ -278,7 +310,6 @@ public class EquipoController {
         return "porteria";
     }
 
-
     // ============================================================
     // REGISTRAR SALIDA
     // ============================================================
@@ -296,6 +327,9 @@ public class EquipoController {
                         )
                 );
 
+        // --------------------------------------------------------
+        // VERIFICAR QUE EL EQUIPO ESTÉ DENTRO
+        // --------------------------------------------------------
 
         if (!"DENTRO".equalsIgnoreCase(equipo.getEstado())) {
 
@@ -322,14 +356,36 @@ public class EquipoController {
             return "porteria";
         }
 
+        // --------------------------------------------------------
+        // VERIFICAR AUTORIZACIÓN INDIVIDUAL
+        // --------------------------------------------------------
 
-        if (equipo.getAutorizacion() == null ||
-                !"APROBADO".equalsIgnoreCase(
-                        equipo.getAutorizacion().trim())) {
+        boolean tieneAutorizacion =
+                equipo.getAutorizacion() != null
+                        && "APROBADO".equalsIgnoreCase(
+                        equipo.getAutorizacion().trim()
+                );
+
+        // --------------------------------------------------------
+        // VERIFICAR PRIVILEGIO PERMANENTE DEL EQUIPO
+        // --------------------------------------------------------
+
+        boolean tienePrivilegio =
+                equipo.isPrivilegioSalida();
+
+        // --------------------------------------------------------
+        // PERMITIR SALIDA SI:
+        //
+        // 1. Tiene autorización individual
+        //             O
+        // 2. Tiene privilegio permanente
+        // --------------------------------------------------------
+
+        if (!tieneAutorizacion && !tienePrivilegio) {
 
             model.addAttribute(
                     "mensaje",
-                    "SALIDA BLOQUEADA: el equipo no tiene una autorización aprobada."
+                    "SALIDA BLOQUEADA: el equipo no tiene autorización aprobada ni privilegio de salida."
             );
 
             model.addAttribute(
@@ -350,17 +406,31 @@ public class EquipoController {
             return "porteria";
         }
 
+        // --------------------------------------------------------
+        // REGISTRAR SALIDA
+        // --------------------------------------------------------
 
         equipo.setEstado("FUERA");
 
+        /*
+         * La autorización individual se consume después
+         * de realizar la salida.
+         *
+         * El privilegio permanente NO se modifica.
+         *
+         * Por lo tanto, un equipo privilegiado podrá
+         * volver a salir en el futuro sin nueva autorización.
+         */
         equipo.setAutorizacion("PENDIENTE");
 
         equipoRepository.save(equipo);
 
+        // --------------------------------------------------------
+        // REGISTRAR MOVIMIENTO
+        // --------------------------------------------------------
 
         String usuarioPorteria =
                 authentication.getName();
-
 
         Movimiento movimiento = new Movimiento(
                 equipo.getId(),
@@ -370,14 +440,26 @@ public class EquipoController {
                 LocalDateTime.now()
         );
 
-
         movimientoRepository.save(movimiento);
 
+        // --------------------------------------------------------
+        // MENSAJE
+        // --------------------------------------------------------
 
-        model.addAttribute(
-                "mensaje",
-                "Salida registrada correctamente."
-        );
+        if (tienePrivilegio && !tieneAutorizacion) {
+
+            model.addAttribute(
+                    "mensaje",
+                    "Salida registrada correctamente. El equipo tiene privilegio de salida permanente."
+            );
+
+        } else {
+
+            model.addAttribute(
+                    "mensaje",
+                    "Salida registrada correctamente."
+            );
+        }
 
         model.addAttribute(
                 "tipoMensaje",
@@ -389,14 +471,9 @@ public class EquipoController {
                 equipo.getSerial()
         );
 
-        model.addAttribute(
-                "equipo",
-                equipo
-        );
-
-        return "porteria";
+        // Después de una salida exitosa volvemos al escáner limpio.
+        return "redirect:/admin/equipos/porteria";
     }
-
 
     // ============================================================
     // REGISTRAR ENTRADA
@@ -414,7 +491,6 @@ public class EquipoController {
                                 "Equipo no encontrado: " + id
                         )
                 );
-
 
         if (!"FUERA".equalsIgnoreCase(equipo.getEstado())) {
 
@@ -441,15 +517,12 @@ public class EquipoController {
             return "porteria";
         }
 
-
         equipo.setEstado("DENTRO");
 
         equipoRepository.save(equipo);
 
-
         String usuarioPorteria =
                 authentication.getName();
-
 
         Movimiento movimiento = new Movimiento(
                 equipo.getId(),
@@ -459,9 +532,7 @@ public class EquipoController {
                 LocalDateTime.now()
         );
 
-
         movimientoRepository.save(movimiento);
-
 
         model.addAttribute(
                 "mensaje",
@@ -478,12 +549,7 @@ public class EquipoController {
                 equipo.getSerial()
         );
 
-        model.addAttribute(
-                "equipo",
-                equipo
-        );
-
-        return "porteria";
+        // Después de una entrada exitosa volvemos al escáner limpio.
+        return "redirect:/admin/equipos/porteria";
     }
-
 }

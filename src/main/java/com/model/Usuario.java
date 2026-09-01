@@ -25,7 +25,12 @@ public class Usuario {
     public Usuario() {
     }
 
-    public Usuario(String username, String password, String rol, boolean activo) {
+    public Usuario(
+            String username,
+            String password,
+            String rol,
+            boolean activo) {
+
         this.username = username;
         this.password = password;
         this.rol = rol;

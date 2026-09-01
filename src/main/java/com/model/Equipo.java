@@ -23,7 +23,28 @@ public class Equipo {
 
     private String usuario;
 
+    /*
+     * Autorización individual para una salida.
+     *
+     * Valores utilizados actualmente:
+     * PENDIENTE
+     * APROBADO
+     */
     private String autorizacion;
+
+    /*
+     * Privilegio permanente de salida.
+     *
+     * TRUE:
+     * El equipo puede salir sin necesitar una
+     * autorización individual cada vez.
+     *
+     * FALSE:
+     * El equipo necesita autorización normal
+     * para poder salir.
+     */
+    @Column(nullable = false)
+    private boolean privilegioSalida = false;
 
     @Column(nullable = false)
     private String estado;
@@ -99,7 +120,7 @@ public class Equipo {
 
 
     // ============================================================
-    // USUARIO
+    // USUARIO / RESPONSABLE
     // ============================================================
 
     public String getUsuario() {
@@ -112,7 +133,7 @@ public class Equipo {
 
 
     // ============================================================
-    // AUTORIZACIÓN
+    // AUTORIZACIÓN INDIVIDUAL
     // ============================================================
 
     public String getAutorizacion() {
@@ -121,6 +142,19 @@ public class Equipo {
 
     public void setAutorizacion(String autorizacion) {
         this.autorizacion = autorizacion;
+    }
+
+
+    // ============================================================
+    // PRIVILEGIO PERMANENTE DE SALIDA
+    // ============================================================
+
+    public boolean isPrivilegioSalida() {
+        return privilegioSalida;
+    }
+
+    public void setPrivilegioSalida(boolean privilegioSalida) {
+        this.privilegioSalida = privilegioSalida;
     }
 
 

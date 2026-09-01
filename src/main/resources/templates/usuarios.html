@@ -145,18 +145,23 @@
         <section class="area">
 
 
-            <!-- TÍTULO -->
+            <!-- =================================================
+                 TÍTULO
+                 ================================================= -->
 
             <div class="titulo-pagina">
 
                 <h1>
+
                     Gesti&oacute;n de usuarios
+
                 </h1>
+
 
                 <p>
 
-                    Administraci&oacute;n de los usuarios y roles
-                    del sistema.
+                    Administraci&oacute;n de los usuarios
+                    y roles del sistema.
 
                 </p>
 
@@ -170,13 +175,17 @@
             <div class="tarjeta">
 
 
-                <!-- BARRA SUPERIOR -->
+                <!-- =================================================
+                     BARRA SUPERIOR
+                     ================================================= -->
 
                 <div class="barra-superior">
 
 
                     <h2>
+
                         Usuarios registrados
+
                     </h2>
 
 
@@ -206,25 +215,51 @@
 
                         <tr>
 
+
+                            <!-- ID -->
+
                             <th>
+
                                 ID
+
                             </th>
 
+
+                            <!-- USUARIO -->
+
                             <th>
+
                                 Usuario
+
                             </th>
 
+
+                            <!-- ROL -->
+
                             <th>
+
                                 Rol
+
                             </th>
 
+
+                            <!-- ESTADO -->
+
                             <th>
+
                                 Estado
+
                             </th>
 
+
+                            <!-- ACCIONES -->
+
                             <th>
+
                                 Acciones
+
                             </th>
+
 
                         </tr>
 
@@ -242,7 +277,9 @@
                                 th:each="usuario : ${usuarios}">
 
 
-                            <!-- ID -->
+                            <!-- =================================================
+                                 ID
+                                 ================================================= -->
 
                             <td
                                     th:text="${usuario.id}">
@@ -252,7 +289,9 @@
                             </td>
 
 
-                            <!-- USUARIO -->
+                            <!-- =================================================
+                                 USUARIO
+                                 ================================================= -->
 
                             <td
                                     th:text="${usuario.username}">
@@ -262,7 +301,9 @@
                             </td>
 
 
-                            <!-- ROL -->
+                            <!-- =================================================
+                                 ROL
+                                 ================================================= -->
 
                             <td
                                     th:text="${usuario.rol}">
@@ -279,6 +320,8 @@
                             <td>
 
 
+                                <!-- ACTIVO -->
+
                                 <span
                                         th:if="${usuario.activo}"
                                         class="autorizado">
@@ -287,6 +330,8 @@
 
                                 </span>
 
+
+                                <!-- INACTIVO -->
 
                                 <span
                                         th:unless="${usuario.activo}"
@@ -307,10 +352,13 @@
                             <td class="acciones">
 
 
+                                <!-- ELIMINAR -->
+
                                 <form
                                         th:action="@{/admin/usuarios/eliminar/{id}(id=${usuario.id})}"
                                         method="post"
-                                        onsubmit="return confirm('¿Est&aacute; seguro de eliminar este usuario?');">
+                                        onsubmit="return confirm('¿Está seguro de eliminar este usuario?');"
+                                        style="display:inline;">
 
 
                                     <button
@@ -324,6 +372,26 @@
 
                                 </form>
 
+
+                            </td>
+
+
+                        </tr>
+
+
+                        <!-- =================================================
+                             SIN USUARIOS
+                             ================================================= -->
+
+                        <tr
+                                th:if="${#lists.isEmpty(usuarios)}">
+
+
+                            <td
+                                    colspan="5"
+                                    style="text-align:center; padding:35px;">
+
+                                No hay usuarios registrados.
 
                             </td>
 

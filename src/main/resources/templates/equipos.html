@@ -42,7 +42,7 @@
         </div>
 
 
-        <!-- MEN&Uacute; -->
+        <!-- MENÚ -->
 
         <nav class="menu">
 
@@ -80,7 +80,7 @@
         </nav>
 
 
-        <!-- CERRAR SESI&Oacute;N -->
+        <!-- CERRAR SESIÓN -->
 
         <div class="logout">
 
@@ -145,7 +145,7 @@
         <section class="area">
 
 
-            <!-- T&Iacute;TULO -->
+            <!-- TÍTULO -->
 
             <div class="titulo-pagina">
 
@@ -154,8 +154,10 @@
                 </h1>
 
                 <p>
+
                     Busque, consulte y gestione las autorizaciones
-                    de salida de los equipos.
+                    y privilegios de salida de los equipos.
+
                 </p>
 
             </div>
@@ -228,7 +230,7 @@
                     </form>
 
 
-                    <!-- LIMPIAR B&Uacute;SQUEDA -->
+                    <!-- LIMPIAR BÚSQUEDA -->
 
                     <a
                             th:if="${buscar != null and !buscar.isEmpty()}"
@@ -244,7 +246,7 @@
 
 
                 <!-- =================================================
-                     RESULTADO DE B&Uacute;SQUEDA
+                     RESULTADO DE BÚSQUEDA
                      ================================================= -->
 
                 <div
@@ -254,7 +256,9 @@
                     Resultados para:
 
                     <strong th:text="${buscar}">
+
                         b&uacute;squeda
+
                     </strong>
 
                 </div>
@@ -279,7 +283,7 @@
                             </th>
 
                             <th>
-                                Código / Serial
+                                C&oacute;digo / Serial
                             </th>
 
                             <th>
@@ -296,6 +300,10 @@
 
                             <th>
                                 Autorizaci&oacute;n
+                            </th>
+
+                            <th>
+                                Privilegio de salida
                             </th>
 
                             <th>
@@ -322,6 +330,8 @@
                                 th:each="equipo : ${equipos}">
 
 
+                            <!-- ID -->
+
                             <td
                                     th:text="${equipo.id}">
 
@@ -330,21 +340,29 @@
                             </td>
 
 
+                            <!-- CÓDIGO / SERIAL -->
+
                             <td>
 
                                 <strong
                                         th:text="${equipo.codigoInterno ?: 'Sin código'}">
+
                                     EQ-000001
+
                                 </strong>
 
                                 <small
                                         style="display:block;color:#667085;margin-top:4px;"
                                         th:text="${equipo.serial ?: 'Sin serial'}">
+
                                     5CG24012L1
+
                                 </small>
 
                             </td>
 
+
+                            <!-- AF -->
 
                             <td
                                     th:text="${equipo.af}">
@@ -354,6 +372,8 @@
                             </td>
 
 
+                            <!-- DEPARTAMENTO -->
+
                             <td
                                     th:text="${equipo.departamento}">
 
@@ -361,6 +381,8 @@
 
                             </td>
 
+
+                            <!-- USUARIO / RESPONSABLE -->
 
                             <td
                                     th:text="${equipo.usuario}">
@@ -371,7 +393,7 @@
 
 
                             <!-- =================================================
-                                 AUTORIZACI&Oacute;N
+                                 AUTORIZACIÓN INDIVIDUAL
                                  ================================================= -->
 
                             <td>
@@ -418,6 +440,38 @@
 
 
                             <!-- =================================================
+                                 PRIVILEGIO PERMANENTE
+                                 ================================================= -->
+
+                            <td>
+
+
+                                <!-- PRIVILEGIO ACTIVO -->
+
+                                <span
+                                        th:if="${equipo.privilegioSalida}"
+                                        class="autorizado">
+
+                                    PRIVILEGIO ACTIVO
+
+                                </span>
+
+
+                                <!-- SIN PRIVILEGIO -->
+
+                                <span
+                                        th:unless="${equipo.privilegioSalida}"
+                                        class="pendiente">
+
+                                    SIN PRIVILEGIO
+
+                                </span>
+
+
+                            </td>
+
+
+                            <!-- =================================================
                                  ESTADO
                                  ================================================= -->
 
@@ -453,7 +507,7 @@
 
 
                                 <!-- =============================================
-                                     AUTORIZAR SALIDA
+                                     AUTORIZAR SALIDA INDIVIDUAL
                                      ============================================= -->
 
                                 <form
@@ -477,7 +531,7 @@
 
 
                                 <!-- =============================================
-                                     REVOCAR
+                                     REVOCAR AUTORIZACIÓN INDIVIDUAL
                                      ============================================= -->
 
                                 <form
@@ -493,6 +547,52 @@
                                             class="btn-revocar">
 
                                         Revocar autorizaci&oacute;n
+
+                                    </button>
+
+
+                                </form>
+
+
+                                <!-- =============================================
+                                     CONCEDER PRIVILEGIO PERMANENTE
+                                     ============================================= -->
+
+                                <form
+                                        th:if="${!equipo.privilegioSalida}"
+                                        th:action="@{/admin/equipos/conceder-privilegio/{id}(id=${equipo.id})}"
+                                        method="post"
+                                        onsubmit="return confirm('¿Desea conceder privilegio permanente de salida a este equipo?');">
+
+
+                                    <button
+                                            type="submit"
+                                            class="btn-aprobar">
+
+                                        Conceder privilegio
+
+                                    </button>
+
+
+                                </form>
+
+
+                                <!-- =============================================
+                                     REVOCAR PRIVILEGIO PERMANENTE
+                                     ============================================= -->
+
+                                <form
+                                        th:if="${equipo.privilegioSalida}"
+                                        th:action="@{/admin/equipos/revocar-privilegio/{id}(id=${equipo.id})}"
+                                        method="post"
+                                        onsubmit="return confirm('¿Desea revocar el privilegio permanente de salida de este equipo?');">
+
+
+                                    <button
+                                            type="submit"
+                                            class="btn-revocar">
+
+                                        Revocar privilegio
 
                                     </button>
 
@@ -555,7 +655,7 @@
 
 
                             <td
-                                    colspan="8"
+                                    colspan="9"
                                     style="text-align:center; padding:35px;">
 
                                 No se encontraron equipos.

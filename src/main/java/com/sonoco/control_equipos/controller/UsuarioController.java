@@ -22,30 +22,49 @@ public class UsuarioController {
         this.passwordEncoder = passwordEncoder;
     }
 
+    // ============================================================
+    // LISTAR USUARIOS
+    // ============================================================
+
     @GetMapping
     public String listarUsuarios(Model model) {
 
         model.addAttribute(
                 "usuarios",
-                usuarioRepository.findAll());
+                usuarioRepository.findAll()
+        );
 
         return "usuarios";
     }
 
+    // ============================================================
+    // NUEVO USUARIO
+    // ============================================================
+
     @GetMapping("/nuevo")
     public String nuevoUsuario(Model model) {
 
-        model.addAttribute("usuario", new Usuario());
+        model.addAttribute(
+                "usuario",
+                new Usuario()
+        );
 
         return "usuario-form";
     }
+
+    // ============================================================
+    // GUARDAR USUARIO
+    // ============================================================
 
     @PostMapping("/guardar")
     public String guardarUsuario(
             @ModelAttribute Usuario usuario) {
 
         usuario.setPassword(
-                passwordEncoder.encode(usuario.getPassword()));
+                passwordEncoder.encode(
+                        usuario.getPassword()
+                )
+        );
 
         usuario.setActivo(true);
 
@@ -54,8 +73,13 @@ public class UsuarioController {
         return "redirect:/admin/usuarios";
     }
 
+    // ============================================================
+    // ELIMINAR USUARIO
+    // ============================================================
+
     @PostMapping("/eliminar/{id}")
-    public String eliminarUsuario(@PathVariable Long id) {
+    public String eliminarUsuario(
+            @PathVariable Long id) {
 
         usuarioRepository.deleteById(id);
 
