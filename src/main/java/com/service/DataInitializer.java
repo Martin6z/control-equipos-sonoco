@@ -7,6 +7,7 @@ import com.sonoco.control_equipos.repository.UsuarioRepository;
 import com.sonoco.control_equipos.repository.EquipoRepository;
 import com.sonoco.control_equipos.repository.EquipoExternoRepository;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,6 +17,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @Configuration
 public class DataInitializer {
 
+    @Value("${app.initial-admin-password:}")
+    private String initialAdminPassword;
+
+    @Value("${app.initial-porteria-password:}")
+    private String initialPorteriaPassword;
+
     @Bean
     CommandLineRunner inicializarUsuarios(
             UsuarioRepository usuarioRepository,
@@ -23,14 +30,20 @@ public class DataInitializer {
 
         return args -> {
 
-            // Crear administrador
+            // Crear administrador únicamente si no existe
             if (usuarioRepository.findByUsername("admin").isEmpty()) {
+
+                if (initialAdminPassword == null || initialAdminPassword.isBlank()) {
+                    throw new IllegalStateException(
+                            "No se ha configurado app.initial-admin-password."
+                    );
+                }
 
                 Usuario admin = new Usuario();
 
                 admin.setUsername("admin");
                 admin.setPassword(
-                        passwordEncoder.encode("admin123")
+                        passwordEncoder.encode(initialAdminPassword)
                 );
                 admin.setRol("ADMIN");
                 admin.setActivo(true);
@@ -42,14 +55,20 @@ public class DataInitializer {
                 );
             }
 
-            // Crear usuario de portería
+            // Crear usuario de portería únicamente si no existe
             if (usuarioRepository.findByUsername("porteria").isEmpty()) {
+
+                if (initialPorteriaPassword == null || initialPorteriaPassword.isBlank()) {
+                    throw new IllegalStateException(
+                            "No se ha configurado app.initial-porteria-password."
+                    );
+                }
 
                 Usuario porteria = new Usuario();
 
                 porteria.setUsername("porteria");
                 porteria.setPassword(
-                        passwordEncoder.encode("porteria123")
+                        passwordEncoder.encode(initialPorteriaPassword)
                 );
                 porteria.setRol("PORTERIA");
                 porteria.setActivo(true);
@@ -100,5 +119,4 @@ public class DataInitializer {
             );
         };
     }
-
 }
