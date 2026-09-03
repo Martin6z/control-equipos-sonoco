@@ -4,3 +4,4 @@ target/
 .settings/
 .vscode/
 *.log
+src/main/resources/application.properties
