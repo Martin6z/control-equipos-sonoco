@@ -4,6 +4,7 @@ import com.sonoco.control_equipos.model.Equipo;
 import com.sonoco.control_equipos.repository.EquipoRepository;
 
 import org.apache.poi.openxml4j.opc.OPCPackage;
+import org.apache.poi.util.XMLHelper;
 import org.apache.poi.xssf.eventusermodel.ReadOnlySharedStringsTable;
 import org.apache.poi.xssf.eventusermodel.XSSFReader;
 import org.apache.poi.xssf.eventusermodel.XSSFSheetXMLHandler;
@@ -14,16 +15,14 @@ import org.springframework.web.multipart.MultipartFile;
 
 import org.xml.sax.InputSource;
 import org.xml.sax.XMLReader;
-import org.xml.sax.helpers.XMLReaderFactory;
 
 import java.io.InputStream;
-import java.util.Iterator;
 
 @Service
 public class ExcelImportService {
 
     private final EquipoRepository equipoRepository;
-        private final CodigoInternoService codigoInternoService;
+    private final CodigoInternoService codigoInternoService;
 
     public ExcelImportService(
             EquipoRepository equipoRepository,
@@ -86,7 +85,7 @@ public class ExcelImportService {
                         );
 
                 XMLReader lectorXML =
-                        XMLReaderFactory.createXMLReader();
+                        XMLHelper.newXMLReader();
 
                 lectorXML.setContentHandler(contenidoHoja);
 
@@ -213,6 +212,7 @@ public class ExcelImportService {
             equipoRepository.save(equipo);
 
             codigoInternoService.asegurarCodigo(equipo);
+
             equipoRepository.save(equipo);
 
             importados++;
@@ -266,6 +266,7 @@ public class ExcelImportService {
                 String texto,
                 boolean encabezado,
                 String nombre) {
+
             // No necesitamos encabezados ni pies de página.
         }
 

@@ -11,8 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.Normalizer;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -334,14 +334,28 @@ public class MovimientoService {
             return;
         }
 
-        movimientos.sort(
-                Comparator.comparing(
-                        Movimiento::getFechaHora,
-                        Comparator.nullsLast(
-                                Comparator.reverseOrder()
-                        )
-                )
-        );
+        movimientos.sort((movimientoA, movimientoB) -> {
+
+            LocalDateTime fechaA =
+                    movimientoA.getFechaHora();
+
+            LocalDateTime fechaB =
+                    movimientoB.getFechaHora();
+
+            if (fechaA == null && fechaB == null) {
+                return 0;
+            }
+
+            if (fechaA == null) {
+                return 1;
+            }
+
+            if (fechaB == null) {
+                return -1;
+            }
+
+            return fechaB.compareTo(fechaA);
+        });
     }
 
     // ============================================================
