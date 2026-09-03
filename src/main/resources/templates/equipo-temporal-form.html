@@ -9,25 +9,24 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Registrar ingreso | Sonoco</title>
+    <title>Registrar equipo temporal | Sonoco</title>
 
     <link rel="stylesheet"
           th:href="@{/css/style.css}">
 
 </head>
 
-
 <body>
 
-
 <div class="layout">
-
 
     <!-- =====================================================
          BARRA LATERAL - PORTERÍA
          ===================================================== -->
 
     <aside class="sidebar">
+
+        <!-- LOGO -->
 
         <div class="logo-container">
 
@@ -39,18 +38,16 @@
         </div>
 
 
+        <!-- MENÚ PORTERÍA -->
+
         <nav class="menu">
 
             <a href="/">
-
                 &#128187; Escanear equipo
-
             </a>
 
-
-            <a
-                    href="/porteria/equipos-temporales"
-                    class="activo">
+            <a href="/porteria/equipos-temporales"
+               class="activo">
 
                 &#128196; Equipos temporales
 
@@ -58,6 +55,8 @@
 
         </nav>
 
+
+        <!-- CERRAR SESIÓN -->
 
         <div class="logout">
 
@@ -85,7 +84,9 @@
     <main class="contenido">
 
 
-        <!-- HEADER -->
+        <!-- =================================================
+             HEADER
+             ================================================= -->
 
         <header class="header">
 
@@ -119,17 +120,19 @@
         <section class="area">
 
 
-            <!-- TÍTULO -->
+            <!-- =================================================
+                 TÍTULO
+                 ================================================= -->
 
             <div class="titulo-pagina">
 
                 <h1>
-                    Registrar ingreso de equipo
+                    Registrar equipo temporal
                 </h1>
 
                 <p>
-                    Registre la información del equipo que ingresa
-                    temporalmente a la empresa.
+                    Registre el ingreso de equipos que no pertenecen
+                    al inventario de Sonoco.
                 </p>
 
             </div>
@@ -141,372 +144,357 @@
 
             <div class="tarjeta">
 
+                <div class="barra-superior">
 
-                <!-- ETIQUETA EQUIPO EXTERNO -->
+                    <div>
 
-                <div
-                        style="
-                            display: flex;
-                            justify-content: flex-end;
-                            margin-bottom: 25px;
+                        <h2>
+                            Información del equipo y visitante
+                        </h2>
+
+                        <p style="
+                            margin: 7px 0 0;
+                            color: #667085;
+                            font-size: 15px;
                         ">
 
-                    <span
-                            style="
-                                display: inline-block;
-                                padding: 8px 14px;
-                                border-radius: 20px;
-                                background: #fff3e0;
-                                color: #b54708;
-                                font-size: 13px;
-                                font-weight: bold;
-                            ">
+                            Complete la información solicitada para
+                            registrar el ingreso.
 
-                        &#128100; EQUIPO EXTERNO
+                        </p>
 
-                    </span>
+                    </div>
 
                 </div>
 
 
                 <form
-                        action="/porteria/equipos-temporales/guardar"
+                        th:action="@{/porteria/equipos-temporales/guardar}"
+                        th:object="${equipo}"
                         method="post">
 
 
                     <!-- =================================================
-                         DATOS DE LA PERSONA
+                         INFORMACIÓN DE LA PERSONA
                          ================================================= -->
 
-                    <div
-                            style="
-                                margin-bottom: 25px;
-                                padding-bottom: 12px;
-                                border-bottom: 1px solid #e5eaf0;
-                            ">
+                    <div style="
+                        margin-top: 25px;
+                        margin-bottom: 15px;
+                    ">
 
-                        <h2
-                                style="
-                                    margin: 0;
-                                    color: #172b4d;
-                                    font-size: 22px;
-                                ">
+                        <h3 style="
+                            margin: 0;
+                            color: #344054;
+                            font-size: 17px;
+                        ">
 
                             Datos de la persona
 
-                        </h2>
-
-                        <p
-                                style="
-                                    margin: 7px 0 0;
-                                    color: #667085;
-                                    font-size: 14px;
-                                ">
-
-                            Información de la persona que ingresa
-                            con el equipo.
-
-                        </p>
+                        </h3>
 
                     </div>
 
 
-                    <!-- NOMBRE -->
-
-                    <div class="form-group">
-
-                        <label for="nombrePersona">
-
-                            Nombre completo *
-
-                        </label>
-
-                        <input
-                                type="text"
-                                id="nombrePersona"
-                                name="nombrePersona"
-                                placeholder="Ejemplo: Ronald Benavides"
-                                autocomplete="name"
-                                required>
-
-                    </div>
+                    <div class="form-grid">
 
 
-                    <!-- DOCUMENTO -->
+                        <!-- NOMBRE -->
 
-                    <div class="form-group">
+                        <div class="form-group">
 
-                        <label for="documento">
+                            <label for="nombrePersona">
 
-                            Documento *
+                                Nombre completo
+                                <span style="color: #d92d20;">*</span>
 
-                        </label>
+                            </label>
 
-                        <input
-                                type="text"
-                                id="documento"
-                                name="documento"
-                                placeholder="Número de documento"
-                                inputmode="numeric"
-                                required>
+                            <input
+                                    type="text"
+                                    id="nombrePersona"
+                                    th:field="*{nombrePersona}"
+                                    placeholder="Ingrese el nombre completo"
+                                    required
+                                    maxlength="150"
+                                    autocomplete="name">
 
-                    </div>
+                        </div>
 
 
-                    <!-- EMPRESA -->
+                        <!-- DOCUMENTO -->
 
-                    <div class="form-group">
+                        <div class="form-group">
 
-                        <label for="empresa">
+                            <label for="documento">
 
-                            Empresa
+                                Documento
+                                <span style="color: #d92d20;">*</span>
 
-                        </label>
+                            </label>
 
-                        <input
-                                type="text"
-                                id="empresa"
-                                name="empresa"
-                                placeholder="Empresa, contratista o proveedor">
+                            <input
+                                    type="text"
+                                    id="documento"
+                                    th:field="*{documento}"
+                                    placeholder="Ingrese el número de documento"
+                                    required
+                                    maxlength="50"
+                                    autocomplete="off">
+
+                        </div>
+
+
+                        <!-- EMPRESA -->
+
+                        <div class="form-group">
+
+                            <label for="empresa">
+
+                                Empresa
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="empresa"
+                                    th:field="*{empresa}"
+                                    placeholder="Empresa o entidad"
+                                    maxlength="150"
+                                    autocomplete="organization">
+
+                        </div>
 
                     </div>
 
 
                     <!-- =================================================
-                         DATOS DEL EQUIPO
+                         INFORMACIÓN DEL EQUIPO
                          ================================================= -->
 
-                    <div
-                            style="
-                                margin: 35px 0 25px;
-                                padding-bottom: 12px;
-                                border-bottom: 1px solid #e5eaf0;
-                            ">
+                    <div style="
+                        margin-top: 35px;
+                        margin-bottom: 15px;
+                    ">
 
-                        <h2
-                                style="
-                                    margin: 0;
-                                    color: #172b4d;
-                                    font-size: 22px;
-                                ">
+                        <h3 style="
+                            margin: 0;
+                            color: #344054;
+                            font-size: 17px;
+                        ">
 
                             Datos del equipo
 
-                        </h2>
-
-                        <p
-                                style="
-                                    margin: 7px 0 0;
-                                    color: #667085;
-                                    font-size: 14px;
-                                ">
-
-                            Registre las características que permitan
-                            identificar el equipo.
-
-                        </p>
+                        </h3>
 
                     </div>
 
 
-                    <!-- TIPO -->
-
-                    <div class="form-group">
-
-                        <label for="tipoEquipo">
-
-                            Tipo de equipo *
-
-                        </label>
-
-                        <select
-                                id="tipoEquipo"
-                                name="tipoEquipo"
-                                required>
-
-                            <option value="">
-                                Seleccione un tipo
-                            </option>
-
-                            <option value="Laptop">
-                                Laptop
-                            </option>
-
-                            <option value="Computador">
-                                Computador
-                            </option>
-
-                            <option value="Celular">
-                                Celular
-                            </option>
-
-                            <option value="Tablet">
-                                Tablet
-                            </option>
-
-                            <option value="Herramienta">
-                                Herramienta
-                            </option>
-
-                            <option value="Camara">
-                                Cámara
-                            </option>
-
-                            <option value="Otro">
-                                Otro
-                            </option>
-
-                        </select>
-
-                    </div>
+                    <div class="form-grid">
 
 
-                    <!-- MARCA -->
+                        <!-- TIPO DE EQUIPO -->
 
-                    <div class="form-group">
+                        <div class="form-group">
 
-                        <label for="marca">
+                            <label for="tipoEquipo">
 
-                            Marca
+                                Tipo de equipo
+                                <span style="color: #d92d20;">*</span>
 
-                        </label>
+                            </label>
 
-                        <input
-                                type="text"
-                                id="marca"
-                                name="marca"
-                                placeholder="Ejemplo: Dell">
+                            <select
+                                    id="tipoEquipo"
+                                    th:field="*{tipoEquipo}"
+                                    required>
 
-                    </div>
+                                <option value="">
+                                    Seleccione un tipo
+                                </option>
+
+                                <option value="Laptop">
+                                    Laptop
+                                </option>
+
+                                <option value="Desktop">
+                                    Computador de escritorio
+                                </option>
+
+                                <option value="Tablet">
+                                    Tablet
+                                </option>
+
+                                <option value="Celular">
+                                    Celular
+                                </option>
+
+                                <option value="Monitor">
+                                    Monitor
+                                </option>
+
+                                <option value="Impresora">
+                                    Impresora
+                                </option>
+
+                                <option value="Otro">
+                                    Otro
+                                </option>
+
+                            </select>
+
+                        </div>
 
 
-                    <!-- MODELO -->
+                        <!-- MARCA -->
 
-                    <div class="form-group">
+                        <div class="form-group">
 
-                        <label for="modelo">
+                            <label for="marca">
 
-                            Modelo
+                                Marca
 
-                        </label>
+                            </label>
 
-                        <input
-                                type="text"
-                                id="modelo"
-                                name="modelo"
-                                placeholder="Ejemplo: Latitude 5420">
+                            <input
+                                    type="text"
+                                    id="marca"
+                                    th:field="*{marca}"
+                                    placeholder="Ej. Dell, HP, Lenovo"
+                                    maxlength="100">
 
-                    </div>
+                        </div>
 
 
-                    <!-- SERIAL -->
+                        <!-- MODELO -->
 
-                    <div class="form-group">
+                        <div class="form-group">
 
-                        <label for="serial">
+                            <label for="modelo">
 
-                            Serial
+                                Modelo
 
-                        </label>
+                            </label>
 
-                        <input
-                                type="text"
-                                id="serial"
-                                name="serial"
-                                placeholder="Número de serie del equipo">
+                            <input
+                                    type="text"
+                                    id="modelo"
+                                    th:field="*{modelo}"
+                                    placeholder="Modelo del equipo"
+                                    maxlength="100">
 
-                        <small
-                                style="
-                                    display: block;
-                                    margin-top: 7px;
-                                    color: #667085;
-                                    font-size: 13px;
-                                ">
+                        </div>
 
-                            Si el equipo no tiene serial visible,
-                            puede dejar este campo vacío.
 
-                        </small>
+                        <!-- SERIAL -->
+
+                        <div class="form-group">
+
+                            <label for="serial">
+
+                                Serial
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="serial"
+                                    th:field="*{serial}"
+                                    placeholder="Número de serial"
+                                    maxlength="150"
+                                    autocomplete="off">
+
+                        </div>
 
                     </div>
 
 
-                    <!-- CÓDIGO INTERNO -->
+                    <!-- =================================================
+                         DESCRIPCIÓN
+                         ================================================= -->
 
-                    <div class="form-group">
+                    <div style="
+                        margin-top: 30px;
+                        margin-bottom: 15px;
+                    ">
 
-                        <label>
-                            Código interno
-                        </label>
+                        <h3 style="
+                            margin: 0;
+                            color: #344054;
+                            font-size: 17px;
+                        ">
 
-                        <input
-                                type="text"
-                                th:value="${equipo.codigoInterno != null
-                                           ? equipo.codigoInterno
-                                           : 'Se generará automáticamente'}"
-                                readonly
-                                style="background:#f2f4f7;">
+                            Información adicional
 
-                        <small
-                                style="
-                                    display:block;
-                                    margin-top:7px;
-                                    color:#667085;
-                                    font-size:13px;
-                                ">
-
-                            No debe ser digitado por portería.
-                            El sistema lo genera automáticamente.
-
-                        </small>
+                        </h3>
 
                     </div>
 
-
-                    <!-- DESCRIPCIÓN -->
 
                     <div class="form-group">
 
                         <label for="descripcion">
 
-                            Descripción / observaciones
+                            Descripción / Observaciones
 
                         </label>
 
                         <textarea
                                 id="descripcion"
-                                name="descripcion"
-                                rows="5"
-                                style="
-                                    width: 100%;
-                                    max-width: 600px;
-                                    padding: 13px 15px;
-                                    border: 1px solid #cbd5e1;
-                                    border-radius: 7px;
-                                    background: white;
-                                    color: #172033;
-                                    font-family: Arial, Helvetica, sans-serif;
-                                    font-size: 16px;
-                                    resize: vertical;
-                                    outline: none;
-                                "
-                                placeholder="Características, accesorios, estado físico u observaciones del equipo."></textarea>
+                                th:field="*{descripcion}"
+                                rows="4"
+                                maxlength="500"
+                                placeholder="Ingrese alguna observación sobre el equipo, accesorios, estado físico, etc."></textarea>
 
                     </div>
 
 
                     <!-- =================================================
-                         BOTONES
+                         AVISO
                          ================================================= -->
 
-                    <div class="form-buttons">
+                    <div style="
+                        margin-top: 25px;
+                        padding: 15px 18px;
+                        border-radius: 8px;
+                        background: #f8f9fa;
+                        border: 1px solid #eaecf0;
+                        color: #475467;
+                        font-size: 14px;
+                        line-height: 1.5;
+                    ">
 
+                        <strong>
+                            &#9432; Información del registro
+                        </strong>
+
+                        <br>
+
+                        El sistema registrará automáticamente la fecha,
+                        hora y usuario de portería responsable del ingreso.
+
+                    </div>
+
+
+                    <!-- =================================================
+                         ACCIONES
+                         ================================================= -->
+
+                    <div style="
+                        display: flex;
+                        justify-content: flex-end;
+                        gap: 12px;
+                        margin-top: 30px;
+                        padding-top: 20px;
+                        border-top: 1px solid #eaecf0;
+                    ">
 
                         <a
                                 href="/porteria/equipos-temporales"
-                                class="volver">
+                                class="volver"
+                                style="margin: 0;">
 
-                            &#10006; Cancelar
+                            &#8592; Cancelar
 
                         </a>
 
@@ -515,31 +503,36 @@
                                 type="submit"
                                 class="btn-registrar">
 
-                            + Registrar ingreso
+                            &#10003; Registrar ingreso
 
                         </button>
 
-
                     </div>
 
-
                 </form>
-
 
             </div>
 
 
-        </section>
+            <!-- =================================================
+                 VOLVER
+                 ================================================= -->
 
+            <a
+                    href="/porteria/equipos-temporales"
+                    class="volver">
+
+                &#8592; Volver a equipos temporales
+
+            </a>
+
+
+        </section>
 
     </main>
 
-
 </div>
-
 
 </body>
 
 </html>
-
-

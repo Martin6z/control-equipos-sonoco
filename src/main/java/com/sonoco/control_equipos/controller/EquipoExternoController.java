@@ -1,55 +1,47 @@
 package com.sonoco.control_equipos.controller;
 
 import com.sonoco.control_equipos.model.EquipoExterno;
-import com.sonoco.control_equipos.model.Movimiento;
-import com.sonoco.control_equipos.repository.EquipoExternoRepository;
-import com.sonoco.control_equipos.repository.MovimientoRepository;
-import com.sonoco.control_equipos.service.CodigoInternoService;
+import com.sonoco.control_equipos.service.EquipoExternoService;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDateTime;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 
 @Controller
 @RequestMapping("/porteria/equipos-temporales")
 public class EquipoExternoController {
 
-    private final EquipoExternoRepository equipoExternoRepository;
-
-    private final MovimientoRepository movimientoRepository;
-    private final CodigoInternoService codigoInternoService;
+    private final EquipoExternoService equipoExternoService;
 
     public EquipoExternoController(
-            EquipoExternoRepository equipoExternoRepository,
-            MovimientoRepository movimientoRepository,
-            CodigoInternoService codigoInternoService) {
+            EquipoExternoService equipoExternoService) {
 
-        this.equipoExternoRepository = equipoExternoRepository;
-        this.movimientoRepository = movimientoRepository;
-        this.codigoInternoService = codigoInternoService;
+        this.equipoExternoService = equipoExternoService;
     }
 
-    // ============================================================
+    // =========================================================
     // LISTAR EQUIPOS TEMPORALES DENTRO
-    // ============================================================
+    // =========================================================
 
     @GetMapping
     public String listar(Model model) {
 
         model.addAttribute(
                 "equipos",
-                equipoExternoRepository.findByEstado("DENTRO")
+                equipoExternoService.listarDentro()
         );
 
         return "equipos-temporales";
     }
 
-    // ============================================================
+    // =========================================================
     // FORMULARIO NUEVO EQUIPO TEMPORAL
-    // ============================================================
+    // =========================================================
 
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
@@ -62,92 +54,36 @@ public class EquipoExternoController {
         return "equipo-temporal-form";
     }
 
-    // ============================================================
+    // =========================================================
     // REGISTRAR INGRESO
-    // ============================================================
+    // =========================================================
 
     @PostMapping("/guardar")
     public String guardar(
             @ModelAttribute EquipoExterno equipo,
             Authentication authentication) {
 
-        LocalDateTime ahora = LocalDateTime.now();
-
-        // Datos del ingreso
-
-        equipo.setFechaEntrada(ahora);
-
-        equipo.setFechaSalida(null);
-
-        equipo.setEstado("DENTRO");
-
-        equipo.setUsuarioPorteria(
-                authentication.getName()
+        equipoExternoService.registrarIngreso(
+                equipo,
+                authentication
         );
-
-        // Guardar equipo temporal
-
-        equipoExternoRepository.save(equipo);
-
-        codigoInternoService.asegurarCodigoExterno(equipo);
-        equipoExternoRepository.save(equipo);
-
-        // ========================================================
-        // REGISTRAR MOVIMIENTO DE INGRESO
-        // ========================================================
-
-        Movimiento movimiento = new Movimiento(
-                equipo.getId(),
-                equipo.getSerial(),
-                equipo.getNombrePersona(),
-                "INGRESO",
-                authentication.getName(),
-                ahora
-        );
-
-        movimientoRepository.save(movimiento);
 
         return "redirect:/porteria/equipos-temporales";
     }
 
-    // ============================================================
+    // =========================================================
     // REGISTRAR SALIDA
-    // ============================================================
+    // =========================================================
 
     @PostMapping("/salida/{id}")
     public String registrarSalida(
             @PathVariable Long id,
             Authentication authentication) {
 
-        EquipoExterno equipo =
-                equipoExternoRepository
-                        .findById(id)
-                        .orElseThrow();
-
-        LocalDateTime ahora = LocalDateTime.now();
-
-        // Registrar salida
-
-        equipo.setFechaSalida(ahora);
-
-        equipo.setEstado("FUERA");
-
-        equipoExternoRepository.save(equipo);
-
-        // ========================================================
-        // REGISTRAR MOVIMIENTO DE SALIDA
-        // ========================================================
-
-        Movimiento movimiento = new Movimiento(
-                equipo.getId(),
-                equipo.getSerial(),
-                equipo.getNombrePersona(),
-                "SALIDA",
-                authentication.getName(),
-                ahora
+        equipoExternoService.registrarSalida(
+                id,
+                authentication
         );
-
-        movimientoRepository.save(movimiento);
 
         return "redirect:/porteria/equipos-temporales";
     }
