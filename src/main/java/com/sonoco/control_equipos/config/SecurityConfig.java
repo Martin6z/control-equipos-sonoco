@@ -4,7 +4,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -20,7 +19,6 @@ public class SecurityConfig {
                 .createDelegatingPasswordEncoder();
     }
 
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
@@ -30,16 +28,19 @@ public class SecurityConfig {
             // =====================================================
             // CSRF
             // =====================================================
+            // Protección CSRF habilitada para formularios POST.
+            // Los formularios Thymeleaf incorporarán automáticamente
+            // el token CSRF.
+            // =====================================================
 
-            .csrf(csrf -> csrf.disable())
-
+            .csrf(csrf -> {
+            })
 
             // =====================================================
             // AUTORIZACIONES
             // =====================================================
 
             .authorizeHttpRequests(auth -> auth
-
 
                 // ---------------------------------------------
                 // PÁGINAS Y RECURSOS PÚBLICOS
@@ -52,7 +53,6 @@ public class SecurityConfig {
                         "/images/**"
                 ).permitAll()
 
-
                 // ---------------------------------------------
                 // PORTERÍA
                 // ---------------------------------------------
@@ -62,7 +62,6 @@ public class SecurityConfig {
                         "/admin/equipos/porteria/**"
                 ).hasRole("PORTERIA")
 
-
                 // ---------------------------------------------
                 // ADMINISTRADOR
                 // ---------------------------------------------
@@ -70,14 +69,12 @@ public class SecurityConfig {
                 .requestMatchers("/admin/**")
                 .hasRole("ADMIN")
 
-
                 // ---------------------------------------------
                 // OTRAS RUTAS DE PORTERÍA
                 // ---------------------------------------------
 
                 .requestMatchers("/porteria/**")
                 .hasRole("PORTERIA")
-
 
                 // ---------------------------------------------
                 // CUALQUIER OTRA RUTA
@@ -87,36 +84,26 @@ public class SecurityConfig {
                 .authenticated()
             )
 
-
             // =====================================================
             // LOGIN
             // =====================================================
 
             .formLogin(form -> form
-
                 .loginPage("/login")
-
                 .loginProcessingUrl("/login")
-
                 .defaultSuccessUrl("/", true)
-
                 .failureUrl("/login?error=true")
-
                 .permitAll()
             )
-
 
             // =====================================================
             // LOGOUT
             // =====================================================
 
             .logout(logout -> logout
-
                 .logoutSuccessUrl("/login")
-
                 .permitAll()
             );
-
 
         return http.build();
     }

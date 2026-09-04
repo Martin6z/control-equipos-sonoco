@@ -29,12 +29,12 @@
 
     <div class="login-logo">
 
-    <img
-        src="/images/logo-sonoco.png"
-        alt="Sonoco"
-        style="display:block; width:190px; height:auto; margin:0 auto;">
+        <img
+                th:src="@{/images/logo-sonoco.png}"
+                alt="Sonoco"
+                style="display:block; width:190px; height:auto; margin:0 auto;">
 
-</div>
+    </div>
 
 
     <!-- =====================================================
@@ -102,7 +102,7 @@
              ================================================= -->
 
         <form
-                action="/login"
+                th:action="@{/login}"
                 method="post">
 
 
@@ -128,7 +128,7 @@
             </div>
 
 
-            <!-- CONTRASE�'A -->
+            <!-- CONTRASEÑA -->
 
             <div class="login-field">
 
@@ -150,7 +150,7 @@
             </div>
 
 
-            <!-- BOT�"N -->
+            <!-- BOTÓN -->
 
             <button
                     type="submit"
@@ -184,4 +184,3 @@
 </body>
 
 </html>
-

@@ -36,7 +36,7 @@
         <div class="logo-container">
 
             <img
-                    src="/images/logo-sonoco.png"
+                    th:src="@{/images/logo-sonoco.png}"
                     alt="Sonoco"
                     class="logo">
 
@@ -76,7 +76,7 @@
         <div class="logout">
 
             <form
-                    action="/logout"
+                    th:action="@{/logout}"
                     method="post">
 
                 <button type="submit">
@@ -145,12 +145,16 @@
             <div class="titulo-pagina">
 
                 <h1>
+
                     Equipos temporales
+
                 </h1>
 
                 <p>
+
                     Equipos personales, contratistas, visitantes
                     y proveedores actualmente dentro de la empresa.
+
                 </p>
 
             </div>
@@ -171,7 +175,9 @@
                     <div>
 
                         <h2>
+
                             Registro de equipos externos
+
                         </h2>
 
                         <p
@@ -217,7 +223,9 @@
                     <div>
 
                         <h2>
+
                             Equipos actualmente dentro
+
                         </h2>
 
                         <p
@@ -270,43 +278,63 @@
                         <tr>
 
                             <th>
+
                                 Persona
+
                             </th>
 
                             <th>
+
                                 Documento
+
                             </th>
 
                             <th>
+
                                 Empresa
+
                             </th>
 
                             <th>
+
                                 Equipo
+
                             </th>
 
                             <th>
+
                                 Marca
+
                             </th>
 
                             <th>
+
                                 Modelo
+
                             </th>
 
                             <th>
+
                                 Código / Serial
+
                             </th>
 
                             <th>
+
                                 Entrada
+
                             </th>
 
                             <th>
+
                                 Registrado por
+
                             </th>
 
                             <th>
+
                                 Acción
+
                             </th>
 
                         </tr>
@@ -417,7 +445,9 @@
 
                                 <strong
                                         th:text="${equipo.codigoInterno ?: 'Sin código'}">
+
                                     EXT-000001
+
                                 </strong>
 
                                 <small
@@ -426,7 +456,9 @@
                                                  and !#strings.isEmpty(equipo.serial)
                                                  ? equipo.serial
                                                  : 'Sin serial'}">
+
                                     ABC123
+
                                 </small>
 
                             </td>
@@ -584,6 +616,3 @@
 </body>
 
 </html>
-
-
-

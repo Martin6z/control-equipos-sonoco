@@ -35,7 +35,7 @@
         <div class="logo-container">
 
             <img
-                    src="/images/logo-sonoco.png"
+                    th:src="@{/images/logo-sonoco.png}"
                     alt="Sonoco"
                     class="logo">
 
@@ -85,7 +85,7 @@
         <div class="logout">
 
             <form
-                    action="/logout"
+                    th:action="@{/logout}"
                     method="post">
 
                 <button type="submit">

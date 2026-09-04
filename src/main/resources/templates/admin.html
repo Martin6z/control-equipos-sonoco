@@ -35,14 +35,14 @@
         <div class="logo-container">
 
             <img
-                    src="/images/logo-sonoco.png"
+                    th:src="@{/images/logo-sonoco.png}"
                     alt="Sonoco"
                     class="logo">
 
         </div>
 
 
-        <!-- MEN&Uacute; -->
+        <!-- MENÚ -->
 
         <nav class="menu">
 
@@ -80,12 +80,12 @@
         </nav>
 
 
-        <!-- CERRAR SESI&Oacute;N -->
+        <!-- CERRAR SESIÓN -->
 
         <div class="logout">
 
             <form
-                    action="/logout"
+                    th:action="@{/logout}"
                     method="post">
 
                 <button type="submit">
@@ -260,7 +260,7 @@
 
 
             <!-- =================================================
-                 ACCESOS R&Aacute;PIDOS
+                 ACCESOS RÁPIDOS
                  ================================================= -->
 
             <div class="panel">

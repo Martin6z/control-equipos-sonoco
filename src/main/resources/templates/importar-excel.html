@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
 
 <head>
 
@@ -8,49 +9,66 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Importar equipos</title>
+    <title>Importar equipos | Sonoco</title>
 
 </head>
 
 <body>
 
+
     <h1>Control de Equipos Sonoco</h1>
 
+
     <h2>Importar equipos desde Excel</h2>
+
 
     <p>
         Seleccione el archivo Excel que contiene los equipos.
     </p>
 
-    <form action="/admin/importar"
-          method="post"
-          enctype="multipart/form-data">
+
+    <form
+            th:action="@{/admin/importar}"
+            method="post"
+            enctype="multipart/form-data">
+
 
         <label for="archivo">
+
             Archivo Excel:
+
         </label>
 
+
         <br>
         <br>
+
 
         <input
-            type="file"
-            id="archivo"
-            name="archivo"
-            accept=".xls,.xlsx,.xlsm"
-            required
+                type="file"
+                id="archivo"
+                name="archivo"
+                accept=".xlsx,.xlsm"
+                required
         >
 
+
         <br>
         <br>
 
+
         <button type="submit">
+
             Importar equipos
+
         </button>
+
 
     </form>
 
+
     <br>
+
 
     <div th:if="${mensaje}">
 
@@ -58,19 +76,24 @@
 
     </div>
 
+
     <div th:if="${error}">
 
         <h3 th:text="${error}"></h3>
 
     </div>
 
+
     <br>
 
+
     <a href="/admin/equipos">
+
         Volver a equipos
+
     </a>
+
 
 </body>
 
 </html>
-

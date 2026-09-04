@@ -33,7 +33,7 @@
         <div class="logo-container">
 
             <img
-                    src="/images/logo-sonoco.png"
+                    th:src="@{/images/logo-sonoco.png}"
                     alt="Sonoco"
                     class="logo">
 
@@ -79,7 +79,7 @@
         <div class="logout">
 
             <form
-                    action="/logout"
+                    th:action="@{/logout}"
                     method="post">
 
                 <button type="submit">
@@ -136,7 +136,7 @@
 
 
             <!-- =================================================
-                 T&Iacute;TULO
+                 TÍTULO
                  ================================================= -->
 
             <div class="titulo-pagina">
@@ -235,19 +235,30 @@
                     th:if="${busquedaRealizada}"
                     style="margin-top: 25px;">
 
+
                 <!-- RESULTADOS DE LA BÚSQUEDA -->
+
                 <div
                         th:if="${!#lists.isEmpty(resultados) and resultadoSeleccionado == null}"
                         class="tarjeta">
 
+
                     <div class="barra-superior">
+
                         <div>
+
                             <h2>Resultados encontrados</h2>
+
                             <p style="margin:7px 0 0;color:#667085;font-size:14px;">
+
                                 Seleccione exactamente la persona o equipo que desea consultar.
+
                             </p>
+
                         </div>
+
                     </div>
+
 
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px;">
 
@@ -255,48 +266,102 @@
                                 th:each="resultado : ${resultados}"
                                 style="border:1px solid #eaecf0;border-radius:12px;padding:18px;">
 
+
                             <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
-                                <strong th:text="${resultado.nombre}">Nombre</strong>
+
+                                <strong th:text="${resultado.nombre}">
+
+                                    Nombre
+
+                                </strong>
+
+
                                 <span
                                         th:text="${resultado.tipo}"
                                         style="padding:5px 9px;border-radius:8px;background:#f2f4f7;font-size:12px;font-weight:600;">
+
                                     SONOCO
+
                                 </span>
+
                             </div>
 
+
                             <p style="margin:12px 0 5px;color:#667085;">
-                                <strong th:text="${resultado.empresa}">SONOCO</strong>
+
+                                <strong th:text="${resultado.empresa}">
+
+                                    SONOCO
+
+                                </strong>
+
                             </p>
 
-                            <p style="margin:5px 0;color:#667085;" th:text="${resultado.descripcion}">Equipo</p>
+
+                            <p
+                                    style="margin:5px 0;color:#667085;"
+                                    th:text="${resultado.descripcion}">
+
+                                Equipo
+
+                            </p>
+
 
                             <p style="margin:5px 0;color:#667085;">
+
                                 Código interno:
-                                <strong th:text="${resultado.codigoInterno ?: 'Sin código'}">EQ-000001</strong>
+
+                                <strong
+                                        th:text="${resultado.codigoInterno ?: 'Sin código'}">
+
+                                    EQ-000001
+
+                                </strong>
+
                             </p>
 
+
                             <p style="margin:5px 0;color:#667085;">
-                                Serial: <strong th:text="${resultado.serial ?: 'No registrado'}">No registrado</strong>
+
+                                Serial:
+
+                                <strong
+                                        th:text="${resultado.serial ?: 'No registrado'}">
+
+                                    No registrado
+
+                                </strong>
+
                             </p>
+
 
                             <div style="margin-top:15px;display:flex;gap:8px;flex-wrap:wrap;">
+
                                 <a
                                         class="btn-registrar"
                                         th:href="@{/admin/movimientos/buscar(valor=${valorBuscado},tipo=${resultado.tipo},id=${resultado.id})}">
+
                                     Ver movimientos
+
                                 </a>
+
 
                                 <a
                                         class="volver"
                                         target="_blank"
                                         th:href="@{/admin/movimientos/reporte(tipo=${resultado.tipo},id=${resultado.id})}">
-                                    &#128196; Reporte
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
+                                    &#128196; Reporte
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
 
                 <!-- =================================================
@@ -347,8 +412,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Usuario
 
@@ -370,8 +434,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Serial
 
@@ -393,8 +456,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 AF
 
@@ -416,8 +478,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Departamento
 
@@ -490,8 +551,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Persona
 
@@ -513,8 +573,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Documento
 
@@ -536,8 +595,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Empresa
 
@@ -559,8 +617,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Tipo
 
@@ -582,8 +639,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Marca
 
@@ -605,8 +661,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Modelo
 
@@ -628,8 +683,7 @@
 
                         <div>
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Serial
 
@@ -692,8 +746,7 @@
                                     border-radius: 10px;
                                 ">
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Total de movimientos
 
@@ -715,7 +768,7 @@
                         </div>
 
 
-                        <!-- &Uacute;LTIMO MOVIMIENTO -->
+                        <!-- ÚLTIMO MOVIMIENTO -->
 
                         <div
                                 style="
@@ -724,8 +777,7 @@
                                     border-radius: 10px;
                                 ">
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 &Uacute;ltimo movimiento
 
@@ -784,8 +836,7 @@
                                     border-radius: 10px;
                                 ">
 
-                            <small
-                                    style="color: #667085;">
+                            <small style="color: #667085;">
 
                                 Estado actual
 
@@ -839,20 +890,23 @@
                                     th:if="${totalMovimientos > 0}">
 
                                 Mostrando
-                                <strong
-                                        th:text="${desdeMovimiento}">
+
+                                <strong th:text="${desdeMovimiento}">
                                     1
                                 </strong>
+
                                 -
-                                <strong
-                                        th:text="${hastaMovimiento}">
+
+                                <strong th:text="${hastaMovimiento}">
                                     20
                                 </strong>
+
                                 de
-                                <strong
-                                        th:text="${totalMovimientos}">
+
+                                <strong th:text="${totalMovimientos}">
                                     48
                                 </strong>
+
                                 movimientos.
 
                             </p>
@@ -1099,7 +1153,7 @@
 
 
                     <!-- =================================================
-                         PAGINACI&Oacute;N
+                         PAGINACIÓN
                          ================================================= -->
 
                     <div
@@ -1129,7 +1183,7 @@
                         </a>
 
 
-                        <!-- P&Aacute;GINAS -->
+                        <!-- PÁGINAS -->
 
                         <span
                                 th:each="pagina : ${#numbers.sequence(0, totalPaginas - 1)}">
@@ -1242,8 +1296,7 @@
                     No encontramos un equipo o persona
                     relacionado con:
 
-                    <strong
-                            th:text="${valorBuscado}">
+                    <strong th:text="${valorBuscado}">
 
                         b&uacute;squeda
 
