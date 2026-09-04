@@ -179,6 +179,31 @@
                 </div>
 
 
+                <!-- =================================================
+                     MENSAJE DE ERROR
+                     ================================================= -->
+
+                <div
+                        th:if="${error}"
+                        style="
+                            margin-bottom: 20px;
+                            padding: 12px 16px;
+                            border-radius: 8px;
+                            background-color: #fef3f2;
+                            border: 1px solid #fecdca;
+                            color: #b42318;
+                            font-size: 14px;
+                        ">
+
+                    <strong>⚠</strong>
+
+                    <span th:text="${error}">
+                        No se pudo realizar la operación.
+                    </span>
+
+                </div>
+
+
                 <form
                         th:action="@{/admin/usuarios/guardar}"
                         method="post">
@@ -203,6 +228,7 @@
                                 name="username"
                                 placeholder="Ingrese el nombre de usuario"
                                 autocomplete="username"
+                                th:value="${usuario.username}"
                                 required>
 
                     </div>
@@ -253,22 +279,26 @@
 
                             <option
                                     value=""
-                                    selected
-                                    disabled>
+                                    disabled
+                                    th:selected="${usuario.rol == null}">
 
                                 Seleccione un rol
 
                             </option>
 
 
-                            <option value="ADMIN">
+                            <option
+                                    value="ADMIN"
+                                    th:selected="${usuario.rol == 'ADMIN'}">
 
                                 Administrador
 
                             </option>
 
 
-                            <option value="PORTERIA">
+                            <option
+                                    value="PORTERIA"
+                                    th:selected="${usuario.rol == 'PORTERIA'}">
 
                                 Porter&iacute;a
 

@@ -2,6 +2,7 @@ package com.sonoco.control_equipos.controller;
 
 import com.sonoco.control_equipos.model.Usuario;
 import com.sonoco.control_equipos.repository.UsuarioRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -23,60 +24,69 @@ public class UsuarioController {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // ============================================================
-    // LISTAR USUARIOS
-    // ============================================================
-
     @GetMapping
     public String listarUsuarios(Model model) {
-
-        model.addAttribute(
-                "usuarios",
-                usuarioRepository.findAll()
-        );
-
+        model.addAttribute("usuarios", usuarioRepository.findAll());
         return "usuarios";
     }
 
-    // ============================================================
-    // NUEVO USUARIO
-    // ============================================================
-
     @GetMapping("/nuevo")
     public String nuevoUsuario(Model model) {
-
-        model.addAttribute(
-                "usuario",
-                new Usuario()
-        );
-
+        model.addAttribute("usuario", new Usuario());
         return "usuario-form";
     }
 
-    // ============================================================
-    // GUARDAR USUARIO
-    // ============================================================
-
     @PostMapping("/guardar")
     public String guardarUsuario(
-            @ModelAttribute Usuario usuario) {
+            @ModelAttribute Usuario usuario,
+            Model model) {
 
+        /*
+         * Verificar si el nombre de usuario ya existe
+         * antes de intentar guardarlo en la base de datos.
+         */
+        if (usuarioRepository.findByUsername(usuario.getUsername()).isPresent()) {
+
+            model.addAttribute(
+                    "error",
+                    "El nombre de usuario ya está registrado."
+            );
+
+            return "usuario-form";
+        }
+
+        /*
+         * Codificar la contraseña antes de almacenarla.
+         */
         usuario.setPassword(
-                passwordEncoder.encode(
-                        usuario.getPassword()
-                )
+                passwordEncoder.encode(usuario.getPassword())
         );
 
+        /*
+         * Los usuarios nuevos se crean activos.
+         */
         usuario.setActivo(true);
 
-        usuarioRepository.save(usuario);
+        try {
+
+            usuarioRepository.save(usuario);
+
+        } catch (DataIntegrityViolationException e) {
+
+            /*
+             * Protección adicional por si otro usuario se registra
+             * con el mismo username al mismo tiempo.
+             */
+            model.addAttribute(
+                    "error",
+                    "El nombre de usuario ya está registrado."
+            );
+
+            return "usuario-form";
+        }
 
         return "redirect:/admin/usuarios";
     }
-
-    // ============================================================
-    // ELIMINAR USUARIO
-    // ============================================================
 
     @PostMapping("/eliminar/{id}")
     public String eliminarUsuario(
@@ -87,10 +97,6 @@ public class UsuarioController {
         Usuario usuario = usuarioRepository
                 .findById(id)
                 .orElse(null);
-
-        // --------------------------------------------------------
-        // USUARIO NO EXISTE
-        // --------------------------------------------------------
 
         if (usuario == null) {
 
@@ -107,10 +113,11 @@ public class UsuarioController {
             return "usuarios";
         }
 
-        // --------------------------------------------------------
-        // EVITAR ELIMINAR AL USUARIO ACTUAL
-        // --------------------------------------------------------
-
+        /*
+         * No permitir que un usuario elimine su propia cuenta.
+         * Esto evita que el usuario quede conectado a una cuenta
+         * que ya no existe en la base de datos.
+         */
         if (authentication != null &&
                 authentication.getName().equals(usuario.getUsername())) {
 
@@ -127,39 +134,11 @@ public class UsuarioController {
             return "usuarios";
         }
 
-        // --------------------------------------------------------
-        // PROTEGER AL ÚNICO ADMIN
-        // --------------------------------------------------------
-
-        if ("ADMIN".equalsIgnoreCase(usuario.getRol())) {
-
-            long cantidadAdministradores =
-                    usuarioRepository.findAll()
-                            .stream()
-                            .filter(u ->
-                                    "ADMIN".equalsIgnoreCase(u.getRol())
-                            )
-                            .count();
-
-            if (cantidadAdministradores <= 1) {
-
-                model.addAttribute(
-                        "error",
-                        "No se puede eliminar el administrador principal del sistema."
-                );
-
-                model.addAttribute(
-                        "usuarios",
-                        usuarioRepository.findAll()
-                );
-
-                return "usuarios";
-            }
-        }
-
-        // --------------------------------------------------------
-        // ELIMINAR
-        // --------------------------------------------------------
+        /*
+         * SONOCO permite tener múltiples administradores.
+         * Por eso no se bloquea la eliminación de un ADMIN
+         * solamente porque sea el último administrador.
+         */
 
         usuarioRepository.delete(usuario);
 

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
@@ -54,6 +55,82 @@ public class EquipoController {
 
             equipos = equipoRepository.findAll();
         }
+
+        // =========================================================
+        // ORDEN DE EQUIPOS
+        // =========================================================
+        //
+        // Los equipos modificados más recientemente aparecen
+        // primero.
+        //
+        // Los registros antiguos que todavía tengan fecha null
+        // quedan al final.
+        //
+        // Si dos equipos tienen exactamente la misma fecha,
+        // se utiliza el ID más reciente como segundo criterio.
+        // =========================================================
+
+        equipos.sort((equipoA, equipoB) -> {
+
+            LocalDateTime fechaA =
+                    equipoA.getFechaActualizacion();
+
+            LocalDateTime fechaB =
+                    equipoB.getFechaActualizacion();
+
+            // Los equipos sin fecha quedan al final.
+            if (fechaA == null && fechaB == null) {
+
+                Long idA = equipoA.getId();
+                Long idB = equipoB.getId();
+
+                if (idA == null && idB == null) {
+                    return 0;
+                }
+
+                if (idA == null) {
+                    return 1;
+                }
+
+                if (idB == null) {
+                    return -1;
+                }
+
+                return idB.compareTo(idA);
+            }
+
+            if (fechaA == null) {
+                return 1;
+            }
+
+            if (fechaB == null) {
+                return -1;
+            }
+
+            int comparacionFecha =
+                    fechaB.compareTo(fechaA);
+
+            if (comparacionFecha != 0) {
+                return comparacionFecha;
+            }
+
+            Long idA = equipoA.getId();
+            Long idB = equipoB.getId();
+
+            if (idA == null && idB == null) {
+                return 0;
+            }
+
+            if (idA == null) {
+                return 1;
+            }
+
+            if (idB == null) {
+                return -1;
+            }
+
+            return idB.compareTo(idA);
+        });
 
         model.addAttribute(
                 "equipos",

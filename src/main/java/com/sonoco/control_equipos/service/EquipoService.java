@@ -61,6 +61,8 @@ public class EquipoService {
             equipo.setAutorizacion("PENDIENTE");
         }
 
+        equipo.setFechaActualizacion(LocalDateTime.now());
+
         equipo = equipoRepository.save(equipo);
 
         codigoInternoService.asegurarCodigo(equipo);
@@ -80,6 +82,7 @@ public class EquipoService {
         if ("DENTRO".equalsIgnoreCase(equipo.getEstado())) {
 
             equipo.setAutorizacion("APROBADO");
+            equipo.setFechaActualizacion(LocalDateTime.now());
 
             equipoRepository.save(equipo);
         }
@@ -95,6 +98,7 @@ public class EquipoService {
         Equipo equipo = obtenerPorId(id);
 
         equipo.setAutorizacion("PENDIENTE");
+        equipo.setFechaActualizacion(LocalDateTime.now());
 
         equipoRepository.save(equipo);
     }
@@ -109,6 +113,7 @@ public class EquipoService {
         Equipo equipo = obtenerPorId(id);
 
         equipo.setPrivilegioSalida(true);
+        equipo.setFechaActualizacion(LocalDateTime.now());
 
         equipoRepository.save(equipo);
     }
@@ -123,6 +128,7 @@ public class EquipoService {
         Equipo equipo = obtenerPorId(id);
 
         equipo.setPrivilegioSalida(false);
+        equipo.setFechaActualizacion(LocalDateTime.now());
 
         equipoRepository.save(equipo);
     }
@@ -225,6 +231,8 @@ public class EquipoService {
          */
         equipo.setAutorizacion("PENDIENTE");
 
+        equipo.setFechaActualizacion(LocalDateTime.now());
+
         equipoRepository.save(equipo);
 
         // --------------------------------------------------------
@@ -296,6 +304,7 @@ public class EquipoService {
         // --------------------------------------------------------
 
         equipo.setEstado("DENTRO");
+        equipo.setFechaActualizacion(LocalDateTime.now());
 
         equipoRepository.save(equipo);
 

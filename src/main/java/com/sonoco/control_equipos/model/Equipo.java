@@ -2,6 +2,8 @@ package com.sonoco.control_equipos.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "equipos")
 public class Equipo {
@@ -23,40 +25,33 @@ public class Equipo {
 
     private String usuario;
 
-    /*
-     * Autorización individual para una salida.
-     *
-     * Valores utilizados actualmente:
-     * PENDIENTE
-     * APROBADO
-     */
     private String autorizacion;
 
-    /*
-     * Privilegio permanente de salida.
-     *
-     * TRUE:
-     * El equipo puede salir sin necesitar una
-     * autorización individual cada vez.
-     *
-     * FALSE:
-     * El equipo necesita autorización normal
-     * para poder salir.
-     */
     @Column(nullable = false)
     private boolean privilegioSalida = false;
 
     @Column(nullable = false)
     private String estado;
 
+    /*
+     * Fecha de la última modificación importante del equipo.
+     *
+     * Puede ser NULL para los equipos que ya existían
+     * antes de incorporar este campo al sistema.
+     */
+    @Column
+    private LocalDateTime fechaActualizacion;
+
+    // =========================================================
+    // CONSTRUCTOR
+    // =========================================================
 
     public Equipo() {
     }
 
-
-    // ============================================================
-    // ID
-    // ============================================================
+    // =========================================================
+    // GETTERS Y SETTERS
+    // =========================================================
 
     public Long getId() {
         return id;
@@ -66,10 +61,13 @@ public class Equipo {
         this.id = id;
     }
 
+    public String getSerial() {
+        return serial;
+    }
 
-    // ============================================================
-    // CÓDIGO INTERNO
-    // ============================================================
+    public void setSerial(String serial) {
+        this.serial = serial;
+    }
 
     public String getCodigoInterno() {
         return codigoInterno;
@@ -79,24 +77,6 @@ public class Equipo {
         this.codigoInterno = codigoInterno;
     }
 
-
-    // ============================================================
-    // SERIAL
-    // ============================================================
-
-    public String getSerial() {
-        return serial;
-    }
-
-    public void setSerial(String serial) {
-        this.serial = serial;
-    }
-
-
-    // ============================================================
-    // AF
-    // ============================================================
-
     public String getAf() {
         return af;
     }
@@ -104,11 +84,6 @@ public class Equipo {
     public void setAf(String af) {
         this.af = af;
     }
-
-
-    // ============================================================
-    // DEPARTAMENTO
-    // ============================================================
 
     public String getDepartamento() {
         return departamento;
@@ -118,11 +93,6 @@ public class Equipo {
         this.departamento = departamento;
     }
 
-
-    // ============================================================
-    // USUARIO / RESPONSABLE
-    // ============================================================
-
     public String getUsuario() {
         return usuario;
     }
@@ -130,11 +100,6 @@ public class Equipo {
     public void setUsuario(String usuario) {
         this.usuario = usuario;
     }
-
-
-    // ============================================================
-    // AUTORIZACIÓN INDIVIDUAL
-    // ============================================================
 
     public String getAutorizacion() {
         return autorizacion;
@@ -144,11 +109,6 @@ public class Equipo {
         this.autorizacion = autorizacion;
     }
 
-
-    // ============================================================
-    // PRIVILEGIO PERMANENTE DE SALIDA
-    // ============================================================
-
     public boolean isPrivilegioSalida() {
         return privilegioSalida;
     }
@@ -157,16 +117,19 @@ public class Equipo {
         this.privilegioSalida = privilegioSalida;
     }
 
-
-    // ============================================================
-    // ESTADO
-    // ============================================================
-
     public String getEstado() {
         return estado;
     }
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public LocalDateTime getFechaActualizacion() {
+        return fechaActualizacion;
+    }
+
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) {
+        this.fechaActualizacion = fechaActualizacion;
     }
 }
