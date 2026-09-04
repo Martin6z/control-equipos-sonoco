@@ -2,6 +2,7 @@ package com.sonoco.control_equipos.controller;
 
 import com.sonoco.control_equipos.model.Usuario;
 import com.sonoco.control_equipos.repository.UsuarioRepository;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -79,9 +80,88 @@ public class UsuarioController {
 
     @PostMapping("/eliminar/{id}")
     public String eliminarUsuario(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Authentication authentication,
+            Model model) {
 
-        usuarioRepository.deleteById(id);
+        Usuario usuario = usuarioRepository
+                .findById(id)
+                .orElse(null);
+
+        // --------------------------------------------------------
+        // USUARIO NO EXISTE
+        // --------------------------------------------------------
+
+        if (usuario == null) {
+
+            model.addAttribute(
+                    "error",
+                    "El usuario seleccionado no existe."
+            );
+
+            model.addAttribute(
+                    "usuarios",
+                    usuarioRepository.findAll()
+            );
+
+            return "usuarios";
+        }
+
+        // --------------------------------------------------------
+        // EVITAR ELIMINAR AL USUARIO ACTUAL
+        // --------------------------------------------------------
+
+        if (authentication != null &&
+                authentication.getName().equals(usuario.getUsername())) {
+
+            model.addAttribute(
+                    "error",
+                    "No puede eliminar el usuario con el que está conectado."
+            );
+
+            model.addAttribute(
+                    "usuarios",
+                    usuarioRepository.findAll()
+            );
+
+            return "usuarios";
+        }
+
+        // --------------------------------------------------------
+        // PROTEGER AL ÚNICO ADMIN
+        // --------------------------------------------------------
+
+        if ("ADMIN".equalsIgnoreCase(usuario.getRol())) {
+
+            long cantidadAdministradores =
+                    usuarioRepository.findAll()
+                            .stream()
+                            .filter(u ->
+                                    "ADMIN".equalsIgnoreCase(u.getRol())
+                            )
+                            .count();
+
+            if (cantidadAdministradores <= 1) {
+
+                model.addAttribute(
+                        "error",
+                        "No se puede eliminar el administrador principal del sistema."
+                );
+
+                model.addAttribute(
+                        "usuarios",
+                        usuarioRepository.findAll()
+                );
+
+                return "usuarios";
+            }
+        }
+
+        // --------------------------------------------------------
+        // ELIMINAR
+        // --------------------------------------------------------
+
+        usuarioRepository.delete(usuario);
 
         return "redirect:/admin/usuarios";
     }
