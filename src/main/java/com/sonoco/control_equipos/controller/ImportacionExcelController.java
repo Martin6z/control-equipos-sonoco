@@ -49,13 +49,12 @@ public class ImportacionExcelController {
             if (nombreArchivo == null ||
                     !(
                         nombreArchivo.toLowerCase().endsWith(".xlsx") ||
-                        nombreArchivo.toLowerCase().endsWith(".xls") ||
                         nombreArchivo.toLowerCase().endsWith(".xlsm")
                     )) {
 
                 model.addAttribute(
                         "error",
-                        "El archivo debe ser Excel (.xlsx, .xls o .xlsm)."
+                        "El archivo debe ser Excel (.xlsx o .xlsm)."
                 );
 
                 return "importar-excel";
